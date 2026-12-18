@@ -73,7 +73,7 @@ un vrai 404 pour les adresses inconnues.
 | Variable | Rôle | Défaut |
 | --- | --- | --- |
 | `NUXT_PUBLIC_SITE_URL` | Adresse publique : mention `generated on <site>` sur les plans, URL canoniques, hreflang, Open Graph, `sitemap.xml`. Vide = pas de mention. | `https://plancote.dromaderp.fr` |
-| `NUXT_PUBLIC_SOURCE_URL` | Lien « Code source » du pied de page (obligatoire pour un fork en ligne, AGPL §13). | vide |
+| `NUXT_PUBLIC_SOURCE_URL` | Lien « Code source » du pied de page (AGPL §13 : un fork en ligne doit pointer vers son propre code). | `https://github.com/Derpinou/plancote` |
 
 ```bash
 NUXT_PUBLIC_SITE_URL=https://mon-domaine.fr NUXT_PUBLIC_SOURCE_URL=https://github.com/moi/plancote pnpm generate

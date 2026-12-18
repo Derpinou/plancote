@@ -12,7 +12,7 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/i18n'],
   css: ['~/assets/css/main.css'],
   // NUXT_PUBLIC_SOURCE_URL: public repository, linked in the app footer (AGPL §13: offer the source to users).
-  runtimeConfig: { public: { siteUrl, sourceUrl: '' } },
+  runtimeConfig: { public: { siteUrl, sourceUrl: 'https://github.com/Derpinou/plancote' } },
   vite: { plugins: [tailwindcss()] },
   i18n: {
     // French at "/", other languages under their prefix: one indexable URL per language
