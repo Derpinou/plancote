@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 import type { BufferGeometry } from 'three'
 import type { Dimension, Projection, Unit, ViewSpec } from '~/lib/types'
-import { drawingBox, textWidth, type Box } from '~/lib/render'
+import { drawingBox, textWidth, type Box, type NumberFormat } from '~/lib/render'
 import { idbClear, idbGet, idbSet } from '~/lib/storage'
+import { scaleProjection } from '~/lib/projection'
+import { scaleDimension } from '~/lib/dimensions'
 
 export interface ViewItem {
   id: string
@@ -168,6 +170,12 @@ export async function resetProject() {
   await idbClear()
 }
 
+/** How lengths are written: locale decimal separator, drawing unit, file unit (for rounding). */
+export function useNumberFormat() {
+  const { t } = useI18n()
+  return computed<NumberFormat>(() => ({ sep: t('decimal'), unit: state.units, fileK: FILE_UNITS[state.fileUnit] }))
+}
+
 export function useProject() {
   const sheetSize = computed(() => {
     const [w, h] = FORMATS[state.format]
@@ -182,6 +190,35 @@ export function useProject() {
     if (!scales.length) return '1:1'
     return scales.length === 1 ? scaleLabel(scales[0]!) : null
   })
+
+  /** Largest standard scale at which a view takes a reasonable share of the sheet. */
+  function fitScale(p: Projection) {
+    const w = p.bounds.maxX - p.bounds.minX
+    const h = p.bounds.maxY - p.bounds.minY
+    const tw = (sheetSize.value.w - 20) * 0.4
+    const th = (sheetSize.value.h - 50) * 0.55
+    return SCALES.find(s => w * s <= tw && h * s <= th) ?? SCALES.at(-1)!
+  }
+
+  /** File unit changed: placed views follow the part (k = new/old mm per file unit), then share a scale that fits. */
+  function rescaleViews(k: number) {
+    const views = state.items.filter((i): i is ViewItem => i.type === 'view')
+    if (!views.length || k === 1) return
+    for (const v of views) {
+      v.projection = markRaw(scaleProjection(v.projection, k))
+      v.dims = v.dims.map(d => scaleDimension(d, k))
+    }
+    const s = Math.min(...views.map(v => fitScale(v.projection)))
+    const { w, h } = sheetSize.value
+    const m = SHEET_MARGIN + 2
+    for (const v of views) {
+      v.scale = s
+      // the drawing changed size around its anchor: pull it back inside the frame
+      const b = itemBox(v)
+      v.x = Math.round(Math.min(Math.max(v.x, m - b.x), w - m - b.x - b.w))
+      v.y = Math.round(Math.min(Math.max(v.y, m - b.y), h - m - b.y - b.h))
+    }
+  }
 
   /** First free spot (row by row from the top-left) that fits the item; keeps its position if none. */
   function placeFree(item: SheetItem) {
@@ -215,5 +252,5 @@ export function useProject() {
     if (state.selectedId === id) state.selectedId = null
   }
 
-  return { state, geometry, saveFailed, sheetSize, selected, autoScale, addItem, removeItem }
+  return { state, geometry, saveFailed, sheetSize, selected, autoScale, addItem, removeItem, fitScale, rescaleViews }
 }

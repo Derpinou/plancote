@@ -35,7 +35,8 @@
     "axisY": "Axe Y (Y-up)",
     "iso": "Vue iso",
     "controls": "Clic-glisser : tourner · Molette : zoom · Clic droit : déplacer",
-    "fileUnit": "Unité du fichier"
+    "fileUnit": "Unité du fichier STL",
+    "fileUnitHint": "Unité choisie à l’export du STL (elle n’est pas enregistrée dans le fichier). Pour coter en pouces, utilisez « Cotes en » en haut."
   },
   "errors": {
     "notStl": "Seuls les fichiers .stl sont acceptés.",
@@ -82,7 +83,9 @@
     "zoomIn": "Zoomer",
     "units": "Unités du plan",
     "format": "Format de la feuille",
-    "orientation": "Orientation"
+    "orientation": "Orientation",
+    "dimsMm": "Cotes en mm",
+    "dimsIn": "Cotes en pouces"
   },
   "item": {
     "render3d": "Rendu 3D",

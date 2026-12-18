@@ -35,7 +35,8 @@
     "axisY": "Eje Y (Y-up)",
     "iso": "Vista iso",
     "controls": "Arrastrar: girar · Rueda: zoom · Clic derecho: desplazar",
-    "fileUnit": "Unidad del archivo"
+    "fileUnit": "Unidad del archivo STL",
+    "fileUnitHint": "Unidad elegida al exportar el STL (el archivo no la guarda). Para acotar en pulgadas, use «Cotas en» arriba."
   },
   "errors": {
     "notStl": "Solo se aceptan archivos .stl.",
@@ -82,7 +83,9 @@
     "zoomIn": "Acercar",
     "units": "Unidades del plano",
     "format": "Formato de hoja",
-    "orientation": "Orientación"
+    "orientation": "Orientación",
+    "dimsMm": "Cotas en mm",
+    "dimsIn": "Cotas en pulgadas"
   },
   "item": {
     "render3d": "Render 3D",

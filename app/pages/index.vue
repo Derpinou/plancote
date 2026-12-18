@@ -25,10 +25,11 @@ import { parseStl, snapshot } from '~/lib/three'
 import { exportPdf, exportPng } from '~/lib/export'
 import { btnIcon, btnPrimary, btnSecondary, input, label } from '~/lib/ui'
 import { formatValue } from '~/lib/dimensions'
-import { FILE_UNITS, FORMATS, SCALES, resetProject, source, restoreProject, saveStl, scaleLabel, type EditorRequest, type Format } from '~/composables/useProject'
+import { FILE_UNITS, type FileUnit, FORMATS, SCALES, resetProject, source, restoreProject, saveStl, scaleLabel, type EditorRequest, type Format } from '~/composables/useProject'
 
-const { state, geometry, saveFailed, sheetSize, selected, autoScale, addItem, removeItem } = useProject()
+const { state, geometry, saveFailed, sheetSize, selected, autoScale, addItem, removeItem, rescaleViews } = useProject()
 const { t, locale, locales, setLocale } = useI18n()
+const fmt = useNumberFormat()
 const { siteUrl, sourceUrl } = useRuntimeConfig().public as { siteUrl: string; sourceUrl: string }
 
 // ---- SEO: per-language title/description, canonical + hreflang, Open Graph, JSON-LD --------
@@ -157,7 +158,7 @@ function onDrop(e: DragEvent) {
 const sizeText = computed(() => {
   const b = geometry.value?.boundingBox
   if (!b) return ''
-  const f = (v: number) => formatValue(v, t('decimal'), state.units)
+  const f = (v: number) => formatValue(v, fmt.value.sep, fmt.value.unit, fmt.value.fileK)
   return `${f(b.max.x - b.min.x)} × ${f(b.max.y - b.min.y)} × ${f(b.max.z - b.min.z)} ${state.units}`
 })
 
@@ -210,7 +211,15 @@ const orientation = computed({
   set: v => (state.portrait = v === 'portrait'),
 })
 const scaleOptions = SCALES.map(s => ({ value: s, label: scaleLabel(s) }))
-const unitOptions = computed(() => (['mm', 'in'] as const).map(u => ({ value: u, label: t(`units.${u}`) })))
+const unitOptions = computed(() => [{ value: 'mm' as const, label: t('toolbar.dimsMm') }, { value: 'in' as const, label: t('toolbar.dimsIn') }])
+// Changing the file unit rescales the part AND the views already on the sheet.
+const fileUnit = computed({
+  get: () => state.fileUnit,
+  set: (u: FileUnit) => {
+    rescaleViews(FILE_UNITS[u] / FILE_UNITS[state.fileUnit])
+    state.fileUnit = u
+  },
+})
 const fileUnitOptions = computed(() => (Object.keys(FILE_UNITS) as (keyof typeof FILE_UNITS)[]).map(u => ({ value: u, label: t(`units.${u}`) })))
 const textSizes = computed(() => [2.5, 3.5, 5, 7].map(s => ({ value: s, label: `${s.toLocaleString(locale.value)} mm` })))
 
@@ -322,8 +331,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             </div>
             <div class="mt-2 flex items-center justify-between gap-3">
               <label for="file-unit" class="text-sm text-gray-700">{{ t('step1.fileUnit') }}</label>
-              <UiSelect id="file-unit" v-model="state.fileUnit" :options="fileUnitOptions" class="w-44" />
+              <UiSelect id="file-unit" v-model="fileUnit" :options="fileUnitOptions" class="w-44" />
             </div>
+            <p class="mt-1 text-xs text-gray-500">{{ t('step1.fileUnitHint') }}</p>
           </div>
           <button v-if="!geometry" type="button" class="mt-2 text-sm font-medium text-indigo-600 hover:text-indigo-500" @click="loadExample">
             {{ t('step1.example') }}

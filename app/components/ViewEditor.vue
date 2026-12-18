@@ -12,7 +12,8 @@ import { SCALES, scaleLabel, type EditorRequest, type ViewItem } from '~/composa
 
 const props = defineProps<{ request: EditorRequest | null }>()
 const emit = defineEmits<{ close: [] }>()
-const { state, geometry, sheetSize, addItem } = useProject()
+const { state, geometry, sheetSize, addItem, fitScale } = useProject()
+const fmt = useNumberFormat()
 
 type Tool = 'select' | 'x' | 'y' | 'aligned' | 'circle'
 const TOOLS: { id: Tool; icon?: Component; text?: string }[] = [
@@ -64,14 +65,6 @@ watch(
   { immediate: true },
 )
 
-function suggestScale(p: Projection) {
-  const w = p.bounds.maxX - p.bounds.minX
-  const h = p.bounds.maxY - p.bounds.minY
-  const tw = (sheetSize.value.w - 20) * 0.4
-  const th = (sheetSize.value.h - 50) * 0.55
-  return SCALES.find(s => w * s <= tw && h * s <= th) ?? SCALES.at(-1)!
-}
-
 async function compute() {
   if (!geometry.value || !view.value) return
   busy.value = true
@@ -83,7 +76,7 @@ async function compute() {
     projection.value = p
     dims.value = autoDimensions(p)
     // same scale as the views already on the sheet keeps the drawing consistent
-    scale.value = (state.items.find(i => i.type === 'view') as ViewItem | undefined)?.scale ?? suggestScale(p)
+    scale.value = (state.items.find(i => i.type === 'view') as ViewItem | undefined)?.scale ?? fitScale(p)
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e)
   } finally {
@@ -456,7 +449,7 @@ const hint = computed(() => t(`editor.hints.${tool.value}`))
                       <input
                         v-model="d.label"
                         type="text"
-                        :placeholder="dimText({ ...d, label: undefined }, { sep: t('decimal'), unit: state.units })"
+                        :placeholder="dimText({ ...d, label: undefined }, fmt)"
                         class="block min-w-0 flex-1 rounded-md bg-white px-2 py-1 text-sm text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-700 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600"
                       />
                       <button type="button" :class="btnIcon" :title="t('common.delete')" @click.stop="removeDim(d.id)">

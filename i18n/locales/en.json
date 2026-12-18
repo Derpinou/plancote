@@ -35,7 +35,8 @@
     "axisY": "Y axis (Y-up)",
     "iso": "Iso view",
     "controls": "Drag: rotate · Wheel: zoom · Right-click: pan",
-    "fileUnit": "File unit"
+    "fileUnit": "STL file unit",
+    "fileUnitHint": "Unit used when the STL was exported (the file does not store it). To dimension in inches, use “Dimensions in” at the top."
   },
   "errors": {
     "notStl": "Only .stl files are accepted.",
@@ -82,7 +83,9 @@
     "zoomIn": "Zoom in",
     "units": "Drawing units",
     "format": "Sheet size",
-    "orientation": "Orientation"
+    "orientation": "Orientation",
+    "dimsMm": "Dimensions in mm",
+    "dimsIn": "Dimensions in inches"
   },
   "item": {
     "render3d": "3D render",

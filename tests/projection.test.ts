@@ -4,8 +4,8 @@ import { BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, Mesh, P
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { STLExporter } from 'three/examples/jsm/exporters/STLExporter.js'
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js'
-import { projectMesh, rotateView, standardViews, viewFromNormal } from '../app/lib/projection'
-import { autoDimensions, dimensionValue, formatValue } from '../app/lib/dimensions'
+import { projectMesh, rotateView, scaleProjection, standardViews, viewFromNormal } from '../app/lib/projection'
+import { autoDimensions, dimensionValue, formatValue, scaleDimension } from '../app/lib/dimensions'
 import { dimText } from '../app/lib/render'
 import type { Projection, Vec2 } from '../app/lib/types'
 
@@ -185,6 +185,9 @@ describe('dimensions', () => {
     // inches: 3 decimals, tessellation snap applied in mm first (39,99 mm → 40 mm → 1.575 in)
     expect(formatValue(25.4, '.', 'in')).toBe('1')
     expect(formatValue(39.99, '.', 'in')).toBe('1.575')
+    // inch file (fileK 25.4): 79.997 in of facets → 80 in = 2032 mm
+    expect(formatValue(79.997 * 25.4, ',', 'mm', 25.4)).toBe('2032')
+    expect(formatValue(79.997 * 25.4, '.', 'in', 25.4)).toBe('80')
   })
 
   it('fans out leaders of concentric circles', () => {
@@ -197,5 +200,17 @@ describe('dimensions', () => {
     const angles = autoDimensions(p).filter(d => d.kind === 'diameter').map(d => (d.kind === 'diameter' ? d.angle : 0))
     expect(angles).toHaveLength(2)
     expect(angles[0]).not.toBeCloseTo(angles[1]!, 3)
+  })
+})
+
+describe('file unit change', () => {
+  it('scales a projection and its dimensions like re-projecting the scaled part', () => {
+    const k = 25.4 // mm → inch file unit
+    const p = projectMesh(plateWithHole([[-10, 0, 4]]), standardViews.top)
+    const ref = projectMesh(plateWithHole([[-10, 0, 4]]).scale(k, k, k), standardViews.top)
+    const sp = scaleProjection(p, k)
+    expect(size(sp)[0]).toBeCloseTo(size(ref)[0]!, 3)
+    expect(sp.circles[0]!.r).toBeCloseTo(ref.circles[0]!.r, 3)
+    for (const d of autoDimensions(p)) expect(dimensionValue(scaleDimension(d, k))).toBeCloseTo(dimensionValue(d) * k, 6)
   })
 })

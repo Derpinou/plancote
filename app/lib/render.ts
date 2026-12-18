@@ -73,12 +73,14 @@ function arrow(tip: Vec2, dir: Vec2): [Vec2, Vec2, Vec2] {
 export interface NumberFormat {
   sep: string
   unit: Unit
+  /** mm per STL file unit (rounding happens in file units) */
+  fileK?: number
 }
 const MM: NumberFormat = { sep: ',', unit: 'mm' }
 
 export function dimText(d: Dimension, fmt: NumberFormat = MM): string {
   if (d.label) return d.label
-  const v = formatValue(dimensionValue(d), fmt.sep, fmt.unit)
+  const v = formatValue(dimensionValue(d), fmt.sep, fmt.unit, fmt.fileK)
   if (d.kind === 'linear') return v
   const txt = d.kind === 'diameter' ? `Ø${v}` : `R${v}`
   return d.count && d.count > 1 ? `${d.count}× ${txt}` : txt

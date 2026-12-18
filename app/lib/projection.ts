@@ -618,3 +618,14 @@ export function projectMesh(
   const hidden = hidLines.map(l => simplify(l, simpTol))
   return { visible, hidden, circles, bounds: boundsOf([...visible, ...hidden]) }
 }
+
+/** Same projection for the part scaled by k about the origin (projection is linear): used when the file unit changes. */
+export function scaleProjection(p: Projection, k: number): Projection {
+  const s = (q: Vec2): Vec2 => [q[0] * k, q[1] * k]
+  return {
+    visible: p.visible.map(l => l.map(s)),
+    hidden: p.hidden.map(l => l.map(s)),
+    circles: p.circles.map(c => ({ ...c, c: s(c.c), r: c.r * k })),
+    bounds: { minX: p.bounds.minX * k, minY: p.bounds.minY * k, maxX: p.bounds.maxX * k, maxY: p.bounds.maxY * k },
+  }
+}

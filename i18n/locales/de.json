@@ -35,7 +35,8 @@
     "axisY": "Y-Achse (Y-up)",
     "iso": "Iso-Ansicht",
     "controls": "Ziehen: drehen · Mausrad: zoomen · Rechtsklick: verschieben",
-    "fileUnit": "Dateieinheit"
+    "fileUnit": "Einheit der STL-Datei",
+    "fileUnitHint": "Beim STL-Export gewählte Einheit (die Datei speichert sie nicht). Für Maße in Zoll oben „Maße in“ verwenden."
   },
   "errors": {
     "notStl": "Nur .stl-Dateien werden akzeptiert.",
@@ -82,7 +83,9 @@
     "zoomIn": "Vergrößern",
     "units": "Zeichnungseinheit",
     "format": "Blattformat",
-    "orientation": "Ausrichtung"
+    "orientation": "Ausrichtung",
+    "dimsMm": "Maße in mm",
+    "dimsIn": "Maße in Zoll"
   },
   "item": {
     "render3d": "3D-Darstellung",

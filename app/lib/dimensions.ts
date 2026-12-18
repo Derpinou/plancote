@@ -71,12 +71,22 @@ export function dimensionValue(d: Dimension): number {
   return Math.hypot(dx, dy)
 }
 
-/** A length given in mm, shown in `unit`: mm with max 2 decimals, inches with max 3; no trailing zeros, locale separator. */
-export function formatValue(v: number, sep = ',', unit: Unit = 'mm'): string {
-  // STL facets never quite reach a cylinder's true extent (39,99 for Ø40): snap within 0.02 to the 0.1 grid.
+/**
+ * A length given in mm, shown in `unit`: mm with max 2 decimals, inches with max 3; no trailing zeros, locale separator.
+ * `fileK` = mm per STL file unit: round numbers are round in the unit the part was designed in.
+ */
+export function formatValue(v: number, sep = ',', unit: Unit = 'mm', fileK = 1): string {
+  // STL facets never quite reach a cylinder's true extent (39,99 for Ø40): snap within 0.02 to the 0.1 grid, in file units.
   // shortcut: a true 12.49 also shows "12,5"; upgrade to a per-drawing precision setting if that bites.
-  const r = Math.round(v * 10) / 10
-  if (Math.abs(v - r) < 0.02) v = r
+  const f = v / fileK
+  const r = Math.round(f * 10) / 10
+  if (Math.abs(f - r) < 0.02) v = r * fileK
   if (unit === 'in') v /= 25.4
   return String(Number(v.toFixed(unit === 'in' ? 3 : 2))).replace('.', sep)
+}
+
+/** Dimension of the part scaled by k (user text overrides are kept as typed). */
+export function scaleDimension(d: Dimension, k: number): Dimension {
+  const s = (q: Vec2): Vec2 => [q[0] * k, q[1] * k]
+  return d.kind === 'linear' ? { ...d, a: s(d.a), b: s(d.b), offset: d.offset * k } : { ...d, c: s(d.c), r: d.r * k }
 }
