@@ -10,5 +10,7 @@
     "html_handling": "drop-trailing-slash",
     // unknown URLs get a real 404 (no duplicate content for search engines)
     "not_found_handling": "404-page"
-  }
+  },
+  // required by `wrangler preview` (Workers Builds deploy command on non-production branches)
+  "previews": {}
 }
