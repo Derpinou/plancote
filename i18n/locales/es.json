@@ -3,7 +3,7 @@
   "meta": {
     "title": "Plancote: convertir STL en plano técnico acotado",
     "description": "Herramienta gratuita para convertir un archivo STL en un plano técnico acotado: vistas, aristas ocultas, cotas automáticas, PDF o PNG.",
-    "ogAlt": "Plancote: un plano técnico acotado generado a partir de un archivo STL"
+    "ogAlt": "Plano de ejemplo exportado con Plancote: vistas frontal, superior y derecha acotadas y render 3D de una pieza"
   },
   "app": {
     "tagline": "Del archivo STL al plano acotado",

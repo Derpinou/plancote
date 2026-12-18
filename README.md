@@ -64,8 +64,9 @@ un vrai 404 pour les adresses inconnues.
 - `robots.txt` et `sitemap.xml` (avec les alternates de langue) générés au build depuis `NUXT_PUBLIC_SITE_URL`.
 - Pas de redirection automatique selon la langue du navigateur (recommandation Google) : le sélecteur de langue
   change d'URL.
-- Image de partage `public/og-image.png` (1200×630) et `apple-touch-icon.png` : sources dans `scripts/assets/`,
-  conversion sous macOS avec `sips -s format png scripts/assets/og-image.svg --out public/og-image.png`.
+- Image de partage `public/og-image.png` (1200×630) : un vrai export PNG de la pièce d'exemple (`public/exemple.stl`).
+- `apple-touch-icon.png` : source dans `scripts/assets/`, conversion sous macOS avec
+  `sips -s format png scripts/assets/apple-touch-icon.svg --out public/apple-touch-icon.png`.
 
 ### Variables d'environnement (lues au build, le site étant statique)
 
