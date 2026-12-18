@@ -19,12 +19,28 @@ type TitleKey = keyof typeof state.titleBlock
 const editing = ref<TitleKey | null>(null)
 let editInput: HTMLInputElement | null = null
 const setInput = (el: unknown) => (editInput = el as HTMLInputElement | null)
+const editCell = computed(() => cells.value.find(c => c.key && c.key === editing.value))
+/** Cell position as % of the sheet, font in cqw: follows the sheet at any zoom, never below a readable size. */
+const editStyle = computed(() => {
+  const c = editCell.value
+  if (!c) return {}
+  const { w, h } = sheetSize.value
+  const pct = (v: number, of: number) => `${(v / of) * 100}%`
+  return {
+    left: pct(tbX.value + c.x + 0.5, w),
+    top: pct(tbY.value + c.y + 2.4, h),
+    width: `max(${pct(c.w - 1, w)}, 11rem)`,
+    minHeight: pct(c.h - 2.8, h),
+    fontSize: `max(13px, calc(100cqw * ${((c.size ?? 3) * 0.9) / w}))`,
+    fontFamily: STYLE.font,
+  }
+})
 async function startEdit(key: TitleKey | null) {
   if (!key) return
   editing.value = key
   await nextTick()
   editInput?.focus()
-  editInput?.select()
+  editInput?.setSelectionRange(editInput.value.length, editInput.value.length) // caret at the end: keep the text
 }
 
 const tbX = computed(() => sheetSize.value.w - MARGIN - TB.w)
@@ -81,14 +97,18 @@ function onUp() {
 </script>
 
 <template>
+  <!-- container-type: the title block editor below sizes its font in cqw of this box -->
+  <div
+    class="relative shrink-0"
+    :style="{ width: `calc(min(100cqw - 4rem, (100cqh - 4rem) * ${sheetSize.w / sheetSize.h}) * ${props.zoom})`, containerType: 'inline-size' }"
+  >
   <svg
     ref="svg"
     xmlns="http://www.w3.org/2000/svg"
     :viewBox="`0 0 ${sheetSize.w} ${sheetSize.h}`"
     :width="`${sheetSize.w}mm`"
     :height="`${sheetSize.h}mm`"
-    :style="{ width: `calc(min(100cqw - 4rem, (100cqh - 4rem) * ${sheetSize.w / sheetSize.h}) * ${props.zoom})`, height: 'auto' }"
-    class="block shrink-0 bg-white shadow-lg ring-1 ring-gray-900/10 select-none"
+    class="block h-auto w-full bg-white shadow-lg ring-1 ring-gray-900/10 select-none"
     @pointerdown="state.selectedId = null"
   >
     <rect x="0" y="0" :width="sheetSize.w" :height="sheetSize.h" fill="#fff" />
@@ -111,18 +131,7 @@ function onUp() {
         <rect v-if="c.key" data-ui :x="c.x" :y="c.y" :width="c.w" :height="c.h" fill="transparent" />
         <rect :x="c.x" :y="c.y" :width="c.w" :height="c.h" fill="none" stroke="#000" stroke-width="0.25" />
         <text :x="c.x + 1" :y="c.y + 2.1" font-size="1.8" fill="#555">{{ c.label }}</text>
-        <foreignObject v-if="c.key && editing === c.key" data-ui :x="c.x + 0.5" :y="c.y + 2.5" :width="c.w - 1" :height="c.h - 3">
-          <input
-            :ref="setInput"
-            v-model="state.titleBlock[c.key]"
-            :placeholder="c.key === 'title' ? state.fileName.replace(/\.stl$/i, '') : c.key === 'scale' ? `${autoScale ?? t('titleBlock.multiple')} (${t('titleBlock.auto')})` : ''"
-            :style="{ width: '100%', height: '100%', fontSize: `${(c.size ?? 3) * 0.9}px`, fontFamily: STYLE.font, padding: '0 0.5px', border: '0.3px solid #4f46e5', borderRadius: '0.5px', outline: 'none', background: '#eef2ff', boxSizing: 'border-box' }"
-            @keydown.enter="editing = null"
-            @keydown.esc="editing = null"
-            @blur="editing = null"
-          />
-        </foreignObject>
-        <text v-else :x="c.x + 1.2" :y="c.y + c.h - 1" :font-size="c.size ?? 3" fill="#000">{{ c.value }}</text>
+        <text v-if="!c.key || editing !== c.key" :x="c.x + 1.2" :y="c.y + c.h - 1" :font-size="c.size ?? 3" fill="#000">{{ c.value }}</text>
       </g>
     </g>
 
@@ -185,4 +194,17 @@ function onUp() {
       :font-family="STYLE.font"
     >{{ t('sheet.empty') }}</text>
   </svg>
+  <!-- HTML input laid over the cell: <foreignObject> inputs render blank in Safari inside transformed SVG -->
+  <input
+    v-if="editCell?.key"
+    :ref="setInput"
+    v-model="state.titleBlock[editCell.key]"
+    :placeholder="editCell.key === 'title' ? state.fileName.replace(/\.stl$/i, '') : editCell.key === 'scale' ? `${autoScale ?? t('titleBlock.multiple')} (${t('titleBlock.auto')})` : ''"
+    class="absolute z-10 rounded-sm bg-indigo-50 px-1 py-0.5 text-black shadow-md outline-2 outline-indigo-600"
+    :style="editStyle"
+    @keydown.enter="editing = null"
+    @keydown.esc="editing = null"
+    @blur="editing = null"
+  />
+  </div>
 </template>
