@@ -403,13 +403,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </div>
 
       <!-- AGPL "Appropriate Legal Notices"; forks must keep the Plancote attribution (see ADDITIONAL-TERMS) -->
-      <footer class="border-t border-gray-200 px-6 py-3 text-xs/5 text-gray-500">
-        <a href="https://plancote.dromaderp.fr" target="_blank" rel="noopener" class="font-medium text-gray-700 hover:text-indigo-600">Plancote</a>
-        · © 2026 Plancote contributors · {{ t('footer.noWarranty') }} ·
+      <footer class="flex flex-wrap gap-x-3 border-t border-gray-200 px-6 py-3 text-xs/5 text-gray-500">
+        <span class="font-medium text-gray-700">Plancote</span>
+        <span>© 2026 Plancote</span>
+        <span>{{ t('footer.noWarranty') }}</span>
         <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener" class="hover:text-indigo-600">{{ t('footer.license') }}</a>
-        <template v-if="sourceUrl">
-          · <a :href="sourceUrl" target="_blank" rel="noopener" class="hover:text-indigo-600">{{ t('footer.source') }}</a>
-        </template>
+        <a v-if="sourceUrl" :href="sourceUrl" target="_blank" rel="noopener" class="hover:text-indigo-600">{{ t('footer.source') }}</a>
       </footer>
     </aside>
 
