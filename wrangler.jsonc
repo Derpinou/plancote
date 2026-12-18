@@ -1,0 +1,11 @@
+// Cloudflare Workers, static assets only (no Worker script needed).
+// Build with `pnpm generate`, then `pnpm deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "plancote",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".output/public",
+    "not_found_handling": "single-page-application"
+  }
+}
