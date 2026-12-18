@@ -80,7 +80,8 @@ async function compute() {
     if (!p.visible.length) throw new Error('Aucune arête visible pour cette vue.')
     projection.value = p
     dims.value = autoDimensions(p)
-    scale.value = suggestScale(p)
+    // same scale as the views already on the sheet keeps the drawing consistent
+    scale.value = (state.items.find(i => i.type === 'view') as ViewItem | undefined)?.scale ?? suggestScale(p)
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e)
   } finally {

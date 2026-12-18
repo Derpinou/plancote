@@ -49,10 +49,15 @@ export function autoDimensions(p: Projection): Dimension[] {
       groups.push({ c, count: 1, centers: [c.c] })
     }
   }
+  // concentric circles (chamfers, shoulders) get fanned-out leaders so their texts don't stack
+  const ANGLES = [1, 3, -1, -3, 2, -2, 0, 4].map(k => (k * Math.PI) / 4)
+  const used: Vec2[] = []
   for (const { c, count } of groups) {
     const kind = c.full ? 'diameter' : 'radius'
     const text = c.full ? `Ø${formatValue(2 * c.r)}` : `R${formatValue(c.r)}`
-    dims.push({ id: newId(), kind, c: [...c.c], r: c.r, angle: Math.PI / 4, ...(count > 1 ? { label: `${count}× ${text}` } : {}) })
+    const n = used.filter(o => Math.hypot(o[0] - c.c[0], o[1] - c.c[1]) <= tol).length
+    used.push(c.c)
+    dims.push({ id: newId(), kind, c: [...c.c], r: c.r, angle: ANGLES[n % ANGLES.length]!, ...(count > 1 ? { label: `${count}× ${text}` } : {}) })
   }
   return dims
 }
@@ -68,5 +73,9 @@ export function dimensionValue(d: Dimension): number {
 
 /** French style: max 2 decimals, no trailing zeros, comma separator ("12,5", "40", "6,35"). */
 export function formatValue(v: number): string {
+  // STL facets never quite reach a cylinder's true extent (39,99 for Ø40): snap within 0.02 to the 0.1 grid.
+  // shortcut: a true 12.49 also shows "12,5"; upgrade to a per-drawing precision setting if that bites.
+  const r = Math.round(v * 10) / 10
+  if (Math.abs(v - r) < 0.02) v = r
   return String(Number(v.toFixed(2))).replace('.', ',')
 }

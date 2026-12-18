@@ -174,5 +174,21 @@ describe('dimensions', () => {
     expect(formatValue(12.5)).toBe('12,5')
     expect(formatValue(12.499)).toBe('12,5')
     expect(formatValue(-0.001)).toBe('0')
+    // tessellation noise snaps, real 2-decimal values stay
+    expect(formatValue(39.99)).toBe('40')
+    expect(formatValue(34.987)).toBe('35')
+    expect(formatValue(12.47)).toBe('12,47')
+  })
+
+  it('fans out leaders of concentric circles', () => {
+    const p = {
+      visible: [[[-10, -10], [10, 10]]] as [number, number][][],
+      hidden: [],
+      circles: [{ c: [0, 0] as [number, number], r: 10, full: true }, { c: [0, 0] as [number, number], r: 9.5, full: true }],
+      bounds: { minX: -10, minY: -10, maxX: 10, maxY: 10 },
+    }
+    const angles = autoDimensions(p).filter(d => d.kind === 'diameter').map(d => (d.kind === 'diameter' ? d.angle : 0))
+    expect(angles).toHaveLength(2)
+    expect(angles[0]).not.toBeCloseTo(angles[1]!, 3)
   })
 })
