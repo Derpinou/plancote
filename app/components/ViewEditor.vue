@@ -104,6 +104,14 @@ const viewBox = computed(() => {
   const m = Math.max(15, Math.max(b.w, b.h) * 0.25)
   return `${b.x - m} ${b.y - m} ${b.w + 2 * m} ${b.h + 2 * m}`
 })
+const guideEnds = computed(() => {
+  if (!guide.value || !map.value) return {}
+  const { p, u } = guide.value
+  const L = 1e4 / scale.value // far past the viewBox; the svg clips it
+  const [x1, y1] = map.value([p[0] - u[0] * L, p[1] - u[1] * L])
+  const [x2, y2] = map.value([p[0] + u[0] * L, p[1] + u[1] * L])
+  return { x1, y1, x2, y2 }
+})
 const snaps = computed(() => (projection.value ? snapPoints(projection.value, showHidden.value) : []))
 
 // ---- interaction ------------------------------------------------------------
@@ -113,12 +121,16 @@ const hover = ref<Vec2 | null>(null)
 const hoverCircle = ref<{ c: Vec2; r: number; full: boolean } | null>(null)
 const pickA = ref<Vec2 | null>(null)
 const pickB = ref<Vec2 | null>(null)
+const draftOffset = ref(0)
+/** Dimension line another dimension is snapped onto (shown as a dashed guide). */
+const guide = ref<{ p: Vec2; u: Vec2 } | null>(null)
 let dragging: string | null = null
 
 function resetTool() {
   pickA.value = pickB.value = null
   hover.value = null
   hoverCircle.value = null
+  guide.value = null
 }
 watch(tool, resetTool)
 
@@ -136,10 +148,36 @@ function offsetFor(axis: 'x' | 'y' | 'aligned', a: Vec2, b: Vec2, m: Vec2) {
   return ((m[0] - a[0]) * -(b[1] - a[1]) + (m[1] - a[1]) * (b[0] - a[0])) / l
 }
 
+type Linear = Extract<Dimension, { kind: 'linear' }>
+
+/** Dimension line of a linear dimension: a point on it and its unit direction (model coords). */
+function lineOf(d: Pick<Linear, 'axis' | 'a' | 'b' | 'offset'>): { p: Vec2; u: Vec2 } {
+  if (d.axis === 'x') return { p: [0, d.offset], u: [1, 0] }
+  if (d.axis === 'y') return { p: [d.offset, 0], u: [0, 1] }
+  const l = Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]) || 1
+  const u: Vec2 = [(d.b[0] - d.a[0]) / l, (d.b[1] - d.a[1]) / l]
+  return { p: [d.a[0] - u[1] * d.offset, d.a[1] + u[0] * d.offset], u }
+}
+
+/** Snap a dimension line onto the line of a parallel dimension within `tol` (chained dimensions). */
+function snapOffset(d: Pick<Linear, 'axis' | 'a' | 'b' | 'offset'>, tol: number, skip?: string) {
+  const { u } = lineOf(d)
+  let best = { offset: d.offset, guide: null as { p: Vec2; u: Vec2 } | null }
+  let bd = tol
+  for (const o of dims.value) {
+    if (o.kind !== 'linear' || o.id === skip) continue
+    const L = lineOf(o)
+    if (Math.abs(u[0] * L.u[1] - u[1] * L.u[0]) > 1e-3) continue // not parallel
+    const off = offsetFor(d.axis, d.a, d.b, L.p)
+    if (Math.abs(off - d.offset) < bd) [best, bd] = [{ offset: off, guide: L }, Math.abs(off - d.offset)]
+  }
+  return best
+}
+
 const draft = computed<Dimension | null>(() => {
   const t = tool.value
   if ((t === 'x' || t === 'y' || t === 'aligned') && pickA.value && pickB.value) {
-    return { id: 'draft', kind: 'linear', a: pickA.value, b: pickB.value, axis: t, offset: offsetFor(t, pickA.value, pickB.value, mouse.value) }
+    return { id: 'draft', kind: 'linear', a: pickA.value, b: pickB.value, axis: t, offset: draftOffset.value }
   }
   if (t === 'circle' && hoverCircle.value) {
     const { c, r, full } = hoverCircle.value
@@ -152,13 +190,23 @@ function onMove(e: PointerEvent) {
   if (!projection.value) return
   const { m, tol } = toModel(e)
   mouse.value = m
+  guide.value = null
   if (dragging) {
     const d = dims.value.find(x => x.id === dragging)!
-    if (d.kind === 'linear') d.offset = offsetFor(d.axis, d.a, d.b, m)
-    else d.angle = Math.atan2(m[1] - d.c[1], m[0] - d.c[0])
+    if (d.kind === 'linear') {
+      const s = snapOffset({ ...d, offset: offsetFor(d.axis, d.a, d.b, m) }, tol, d.id)
+      d.offset = s.offset
+      guide.value = s.guide
+    } else d.angle = Math.atan2(m[1] - d.c[1], m[0] - d.c[0])
     return
   }
-  if (tool.value === 'x' || tool.value === 'y' || tool.value === 'aligned') {
+  const t = tool.value
+  if ((t === 'x' || t === 'y' || t === 'aligned') && pickA.value && pickB.value) {
+    const s = snapOffset({ axis: t, a: pickA.value, b: pickB.value, offset: offsetFor(t, pickA.value, pickB.value, m) }, tol)
+    draftOffset.value = s.offset
+    guide.value = s.guide
+  }
+  if (t === 'x' || t === 'y' || t === 'aligned') {
     let best: Vec2 | null = null
     let bd = tol
     for (const c of projection.value.circles) {
@@ -194,7 +242,10 @@ function onDown(e: PointerEvent) {
   }
   if (!pickA.value) pickA.value = hover.value
   else if (!pickB.value) {
-    if (hover.value && hover.value !== pickA.value) pickB.value = hover.value
+    if (hover.value && hover.value !== pickA.value) {
+      pickB.value = hover.value
+      draftOffset.value = offsetFor(t, pickA.value, hover.value, mouse.value)
+    }
   } else if (draft.value) {
     commit(draft.value)
     resetTool()
@@ -216,6 +267,7 @@ function startDrag(id: string, e: PointerEvent) {
 }
 function onUp() {
   dragging = null
+  guide.value = null
 }
 
 function removeDim(id: string) {
@@ -341,6 +393,14 @@ const hint = computed(() => TOOLS.find(t => t.id === tool.value)!.hint)
                         :selected-dim="draft ? 'draft' : selectedDim"
                         editable
                         @dim-down="startDrag"
+                      />
+                      <line
+                        v-if="guide"
+                        v-bind="guideEnds"
+                        stroke="#6366f1"
+                        stroke-width="0.3"
+                        stroke-dasharray="2 1.5"
+                        pointer-events="none"
                       />
                       <circle v-if="hoverCircle" :cx="map(hoverCircle.c)[0]" :cy="map(hoverCircle.c)[1]" :r="hoverCircle.r * scale" fill="none" stroke="#6366f1" stroke-width="0.6" />
                       <circle v-for="(p, i) in [pickA, pickB, hover].filter(Boolean)" :key="i" :cx="map(p!)[0]" :cy="map(p!)[1]" r="1.1" fill="#6366f1" fill-opacity="0.25" stroke="#4f46e5" stroke-width="0.35" />
