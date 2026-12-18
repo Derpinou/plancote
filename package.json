@@ -33,5 +33,6 @@
     "wrangler": "^4.175.0"
   },
   "license": "AGPL-3.0-or-later",
+  "packageManager": "pnpm@11.28.10",
   "description": "Du fichier STL au plan coté, dans le navigateur."
 }
