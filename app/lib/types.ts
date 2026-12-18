@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 // Shared data model. 2D coordinates are in model units (mm), x to the right, y UP.
 // The SVG renderer flips y; nothing else should.
 
@@ -53,5 +54,7 @@ export type Dimension =
       r: number
       /** direction of the leader, radians, CCW from +x */
       angle: number
+      /** identical circles covered by this dimension (shown as "2× Ø8") */
+      count?: number
       label?: string
     }

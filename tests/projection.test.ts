@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 import { describe, expect, it } from 'vitest'
 import { BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, Mesh, Path, Shape, SphereGeometry } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -5,6 +6,7 @@ import { STLExporter } from 'three/examples/jsm/exporters/STLExporter.js'
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js'
 import { projectMesh, rotateView, standardViews, viewFromNormal } from '../app/lib/projection'
 import { autoDimensions, dimensionValue, formatValue } from '../app/lib/dimensions'
+import { dimText } from '../app/lib/render'
 import type { Projection, Vec2 } from '../app/lib/types'
 
 const box = (w: number, d: number, h: number) => new BoxGeometry(w, d, h).toNonIndexed()
@@ -165,7 +167,8 @@ describe('dimensions', () => {
     const dims = autoDimensions(projectMesh(plateWithHole([[-10, 0, 4], [10, 0, 4], [0, 0, 2]]), standardViews.top))
     const dia = dims.filter(d => d.kind === 'diameter')
     expect(dia).toHaveLength(2)
-    expect(dia.map(d => d.label ?? '').sort()).toEqual(['', '2× Ø8'])
+    expect(dia.map(d => dimText(d)).sort()).toEqual(['2× Ø8', 'Ø4'])
+    expect(dimText(dia.find(d => d.kind === 'diameter' && d.count === 2)!, '.')).toBe('2× Ø8')
   })
 
   it('formats values French style', () => {
@@ -178,6 +181,7 @@ describe('dimensions', () => {
     expect(formatValue(39.99)).toBe('40')
     expect(formatValue(34.987)).toBe('35')
     expect(formatValue(12.47)).toBe('12,47')
+    expect(formatValue(6.35, '.')).toBe('6.35')
   })
 
   it('fans out leaders of concentric circles', () => {

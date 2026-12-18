@@ -1,6 +1,8 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 import type { BufferGeometry } from 'three'
 import type { Dimension, Projection, ViewSpec } from '~/lib/types'
 import { drawingBox, textWidth, type Box } from '~/lib/render'
+import { idbClear, idbGet, idbSet } from '~/lib/storage'
 
 export interface ViewItem {
   id: string
@@ -74,27 +76,84 @@ export function itemBox(it: SheetItem): Box {
   return { x: 0, y: -it.size, w: Math.max(...lines.map(l => textWidth(l, it.size))), h: lines.length * it.size * 1.3 }
 }
 
-function today() {
-  return new Date().toLocaleDateString('fr-FR')
+function freshState() {
+  return {
+    fileName: '',
+    upAxis: 'Z' as 'Z' | 'Y',
+    format: 'A4' as Format,
+    portrait: false,
+    items: [] as SheetItem[],
+    selectedId: null as string | null,
+    titleBlock: {
+      title: '',
+      project: '',
+      author: '',
+      date: new Date().toLocaleDateString(navigator.language),
+      material: '',
+      scale: '', // empty = automatic
+    },
+  }
 }
 
 // Module singleton: the app is a client-only SPA, so a shared reactive store is enough.
-const state = reactive({
-  fileName: '',
-  format: 'A4' as Format,
-  portrait: false,
-  items: [] as SheetItem[],
-  selectedId: null as string | null,
-  titleBlock: {
-    title: '',
-    project: '',
-    author: '',
-    date: today(),
-    material: '',
-    scale: '', // empty = automatic
-  },
-})
+const state = reactive(freshState())
 const geometry = shallowRef<BufferGeometry | null>(null)
+const saveFailed = ref(false)
+
+// ---- persistence: the whole project survives a page reload (IndexedDB) ----------
+const PROJECT_KEY = 'project-v1'
+const STL_KEY = 'stl'
+let saveTimer: ReturnType<typeof setTimeout> | undefined
+let restored = false
+
+function scheduleSave() {
+  clearTimeout(saveTimer)
+  saveTimer = setTimeout(async () => {
+    try {
+      const { selectedId: _, ...data } = state
+      await idbSet(PROJECT_KEY, JSON.stringify(data))
+      saveFailed.value = false
+    } catch (e) {
+      console.warn('Plancote: autosave failed', e)
+      saveFailed.value = true
+    }
+  }, 400)
+}
+
+/** Loads the last session into the store, then starts autosaving. Returns the saved STL bytes, if any. */
+export async function restoreProject(): Promise<ArrayBuffer | undefined> {
+  if (restored) return
+  restored = true
+  try {
+    const [json, stl] = await Promise.all([idbGet<string>(PROJECT_KEY), idbGet<ArrayBuffer>(STL_KEY)])
+    if (json) {
+      const data = JSON.parse(json)
+      for (const it of data.items ?? []) if (it.type === 'view') it.projection = markRaw(it.projection)
+      Object.assign(state, freshState(), data, { selectedId: null })
+    }
+    return stl
+  } catch (e) {
+    console.warn('Plancote: could not restore the saved project', e)
+  } finally {
+    watch(state, scheduleSave, { deep: true })
+  }
+}
+
+export async function saveStl(bytes: ArrayBuffer) {
+  try {
+    await idbSet(STL_KEY, bytes)
+  } catch (e) {
+    console.warn('Plancote: could not save the STL', e)
+    saveFailed.value = true
+  }
+}
+
+/** Erases the part, the sheet and the saved copy. */
+export async function resetProject() {
+  Object.assign(state, freshState())
+  geometry.value = null
+  await idbClear()
+}
 
 export function useProject() {
   const sheetSize = computed(() => {
@@ -104,10 +163,11 @@ export function useProject() {
 
   const selected = computed(() => state.items.find(i => i.id === state.selectedId) ?? null)
 
+  /** Scale for the title block; null when the views use different scales. */
   const autoScale = computed(() => {
     const scales = [...new Set(state.items.filter(i => i.type === 'view').map(i => (i as ViewItem).scale))]
     if (!scales.length) return '1:1'
-    return scales.length === 1 ? scaleLabel(scales[0]!) : 'Multiples'
+    return scales.length === 1 ? scaleLabel(scales[0]!) : null
   })
 
   /** First free spot (row by row from the top-left) that fits the item; keeps its position if none. */
@@ -142,5 +202,5 @@ export function useProject() {
     if (state.selectedId === id) state.selectedId = null
   }
 
-  return { state, geometry, sheetSize, selected, autoScale, addItem, removeItem }
+  return { state, geometry, saveFailed, sheetSize, selected, autoScale, addItem, removeItem }
 }

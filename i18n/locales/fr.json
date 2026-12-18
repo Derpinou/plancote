@@ -1,0 +1,151 @@
+{
+  "decimal": ",",
+  "meta": {
+    "title": "Plancote — du STL au plan coté",
+    "description": "Importez un fichier STL, choisissez vos vues, ajoutez les cotes et exportez le plan en PNG ou PDF."
+  },
+  "app": {
+    "tagline": "Du fichier STL au plan coté",
+    "language": "Langue"
+  },
+  "common": {
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "delete": "Supprimer"
+  },
+  "reset": {
+    "button": "Réinitialiser",
+    "title": "Tout réinitialiser ?",
+    "body": "La pièce, les vues, les cotes et le cartouche seront effacés. Cette action est irréversible.",
+    "confirm": "Tout effacer"
+  },
+  "save": {
+    "failed": "Sauvegarde automatique impossible : le stockage du navigateur est peut-être plein."
+  },
+  "step1": {
+    "title": "Importer la pièce",
+    "choose": "Choisir un fichier",
+    "orDrop": "ou glissez-le ici",
+    "hint": "STL binaire ou ASCII, unités en mm",
+    "example": "Pas de fichier sous la main ? Essayer avec une pièce d’exemple",
+    "change": "Changer",
+    "upAxis": "Haut de la pièce",
+    "axisZ": "Axe Z (Z-up)",
+    "axisY": "Axe Y (Y-up)",
+    "iso": "Vue iso",
+    "controls": "Clic-glisser : tourner · Molette : zoom · Clic droit : déplacer"
+  },
+  "errors": {
+    "notStl": "Seuls les fichiers .stl sont acceptés.",
+    "unreadable": "Fichier STL vide ou illisible.",
+    "export": "Export impossible : {msg}",
+    "noEdges": "Aucune arête visible pour cette vue."
+  },
+  "step2": {
+    "title": "Choisir la face à coter",
+    "pick": "Choisir une face en cliquant sur la pièce",
+    "picking": "Cliquez une face sur la pièce 3D…",
+    "selection": "Sélection :",
+    "create": "Créer la vue cotée",
+    "add3d": "Ajouter le rendu 3D (angle actuel)"
+  },
+  "views": {
+    "top": "Dessus",
+    "front": "Face",
+    "back": "Arrière",
+    "left": "Gauche",
+    "right": "Droite",
+    "bottom": "Dessous"
+  },
+  "viewNames": {
+    "top": "Vue de dessus",
+    "front": "Vue de face",
+    "back": "Vue arrière",
+    "left": "Vue de gauche",
+    "right": "Vue de droite",
+    "bottom": "Vue de dessous",
+    "face": "Vue normale à la face"
+  },
+  "step3": {
+    "title": "Disposer et exporter",
+    "help": "Glissez les vues sur la feuille (flèches du clavier pour ajuster, Maj = 10 mm). Double-cliquez une vue pour modifier ses cotes, une case du cartouche pour la remplir, puis exportez en PNG ou PDF."
+  },
+  "toolbar": {
+    "landscape": "Paysage",
+    "portrait": "Portrait",
+    "titleBlock": "Cartouche",
+    "text": "Texte",
+    "zoomOut": "Dézoomer",
+    "fit": "Ajuster à l’écran",
+    "zoomIn": "Zoomer"
+  },
+  "item": {
+    "render3d": "Rendu 3D",
+    "text": "Texte",
+    "defaultText": "Tolérances générales : ±0,1"
+  },
+  "selection": {
+    "viewName": "Nom de la vue",
+    "scale": "Échelle",
+    "hidden": "Arêtes cachées",
+    "label": "Légende",
+    "editDims": "Modifier les cotes",
+    "width": "Largeur (mm)"
+  },
+  "titleBlock": {
+    "title": "Titre",
+    "titleLong": "Titre / pièce",
+    "project": "Projet",
+    "author": "Auteur",
+    "date": "Date",
+    "scale": "Échelle",
+    "format": "Format",
+    "material": "Matière",
+    "materialPlaceholder": "ex. Aluminium 6061",
+    "units": "Unités",
+    "auto": "auto",
+    "multiple": "Multiples",
+    "landscape": "paysage",
+    "portrait": "portrait"
+  },
+  "sheet": {
+    "empty": "Importez un STL puis ajoutez des vues depuis le panneau de gauche",
+    "editHint": "Double-cliquez pour modifier"
+  },
+  "editor": {
+    "create": "Nouvelle vue cotée",
+    "edit": "Modifier la vue",
+    "computing": "Calcul de la projection et des arêtes cachées…",
+    "name": "Nom de la vue",
+    "scale": "Échelle",
+    "hidden": "Arêtes cachées (pointillés)",
+    "rotate": "Pivoter 90°",
+    "auto": "Cotes auto",
+    "dims": "Cotes ({n})",
+    "clear": "Tout effacer",
+    "noDims": "Aucune cote. Utilisez les outils au-dessus du dessin.",
+    "toggleRadial": "Basculer diamètre / rayon",
+    "tip": "Astuce : tapez un texte dans une cote pour le remplacer (ex. « 40 ±0,1 »). Laissez vide pour la valeur mesurée.",
+    "add": "Ajouter au plan",
+    "save": "Enregistrer",
+    "tools": {
+      "select": "Sélection",
+      "x": "Horizontale",
+      "y": "Verticale",
+      "aligned": "Alignée",
+      "circle": "Ø / R"
+    },
+    "hints": {
+      "select": "Cliquez une cote pour la sélectionner, glissez-la pour la déplacer. Suppr pour l’effacer.",
+      "x": "Cliquez deux points (aimantés), puis placez la cote.",
+      "y": "Cliquez deux points (aimantés), puis placez la cote.",
+      "aligned": "Cliquez deux points : la cote mesure la distance réelle entre eux.",
+      "circle": "Cliquez un cercle (diamètre) ou un arc (rayon). La position du clic oriente la cote."
+    }
+  },
+  "footer": {
+    "noWarranty": "Sans garantie",
+    "license": "Licence AGPL-3.0",
+    "source": "Code source"
+  }
+}

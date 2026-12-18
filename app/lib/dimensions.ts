@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 import type { Circle2, Dimension, Projection, Vec2 } from './types'
 
 let counter = 0
@@ -35,7 +36,7 @@ export function autoDimensions(p: Projection): Dimension[] {
     dims.push({ id: newId(), kind: 'linear', axis: 'y', a: extreme(points, 1, -1), b: extreme(points, 1, 1), offset: minX - gap })
   }
 
-  // equal radii (±0.5 %) of the same kind share one dimension on their first occurrence: "2× Ø8", "4× R6"
+  // equal radii (±0.5 %) of the same kind share one dimension on their first occurrence ("2× Ø8", "4× R6")
   const tol = 1e-3 * size
   const groups: { c: Circle2, count: number, centers: Vec2[] }[] = []
   for (const c of [...p.circles].sort((a, b) => Number(b.full) - Number(a.full))) {
@@ -54,10 +55,9 @@ export function autoDimensions(p: Projection): Dimension[] {
   const used: Vec2[] = []
   for (const { c, count } of groups) {
     const kind = c.full ? 'diameter' : 'radius'
-    const text = c.full ? `Ø${formatValue(2 * c.r)}` : `R${formatValue(c.r)}`
     const n = used.filter(o => Math.hypot(o[0] - c.c[0], o[1] - c.c[1]) <= tol).length
     used.push(c.c)
-    dims.push({ id: newId(), kind, c: [...c.c], r: c.r, angle: ANGLES[n % ANGLES.length]!, ...(count > 1 ? { label: `${count}× ${text}` } : {}) })
+    dims.push({ id: newId(), kind, c: [...c.c], r: c.r, angle: ANGLES[n % ANGLES.length]!, ...(count > 1 ? { count } : {}) })
   }
   return dims
 }
@@ -71,11 +71,11 @@ export function dimensionValue(d: Dimension): number {
   return Math.hypot(dx, dy)
 }
 
-/** French style: max 2 decimals, no trailing zeros, comma separator ("12,5", "40", "6,35"). */
-export function formatValue(v: number): string {
+/** Max 2 decimals, no trailing zeros, locale decimal separator ("12,5", "40", "6,35"). */
+export function formatValue(v: number, sep = ','): string {
   // STL facets never quite reach a cylinder's true extent (39,99 for Ø40): snap within 0.02 to the 0.1 grid.
   // shortcut: a true 12.49 also shows "12,5"; upgrade to a per-drawing precision setting if that bites.
   const r = Math.round(v * 10) / 10
   if (Math.abs(v - r) < 0.02) v = r
-  return String(Number(v.toFixed(2))).replace('.', ',')
+  return String(Number(v.toFixed(2))).replace('.', sep)
 }

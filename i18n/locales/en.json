@@ -1,0 +1,151 @@
+{
+  "decimal": ".",
+  "meta": {
+    "title": "Plancote — from STL to dimensioned drawing",
+    "description": "Import an STL file, pick your views, add dimensions and export the drawing as PNG or PDF."
+  },
+  "app": {
+    "tagline": "From STL file to dimensioned drawing",
+    "language": "Language"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete"
+  },
+  "reset": {
+    "button": "Reset",
+    "title": "Reset everything?",
+    "body": "The part, views, dimensions and title block will be erased. This cannot be undone.",
+    "confirm": "Erase everything"
+  },
+  "save": {
+    "failed": "Autosave failed: the browser storage may be full."
+  },
+  "step1": {
+    "title": "Import the part",
+    "choose": "Choose a file",
+    "orDrop": "or drop it here",
+    "hint": "Binary or ASCII STL, units in mm",
+    "example": "No file at hand? Try with an example part",
+    "change": "Change",
+    "upAxis": "Part up axis",
+    "axisZ": "Z axis (Z-up)",
+    "axisY": "Y axis (Y-up)",
+    "iso": "Iso view",
+    "controls": "Drag: rotate · Wheel: zoom · Right-click: pan"
+  },
+  "errors": {
+    "notStl": "Only .stl files are accepted.",
+    "unreadable": "Empty or unreadable STL file.",
+    "export": "Export failed: {msg}",
+    "noEdges": "No visible edge for this view."
+  },
+  "step2": {
+    "title": "Choose the face to dimension",
+    "pick": "Pick a face by clicking on the part",
+    "picking": "Click a face on the 3D part…",
+    "selection": "Selected:",
+    "create": "Create dimensioned view",
+    "add3d": "Add 3D render (current angle)"
+  },
+  "views": {
+    "top": "Top",
+    "front": "Front",
+    "back": "Back",
+    "left": "Left",
+    "right": "Right",
+    "bottom": "Bottom"
+  },
+  "viewNames": {
+    "top": "Top view",
+    "front": "Front view",
+    "back": "Back view",
+    "left": "Left view",
+    "right": "Right view",
+    "bottom": "Bottom view",
+    "face": "Normal view of face"
+  },
+  "step3": {
+    "title": "Arrange and export",
+    "help": "Drag the views on the sheet (arrow keys to nudge, Shift = 10 mm). Double-click a view to edit its dimensions, a title block cell to fill it in, then export as PNG or PDF."
+  },
+  "toolbar": {
+    "landscape": "Landscape",
+    "portrait": "Portrait",
+    "titleBlock": "Title block",
+    "text": "Text",
+    "zoomOut": "Zoom out",
+    "fit": "Fit to screen",
+    "zoomIn": "Zoom in"
+  },
+  "item": {
+    "render3d": "3D render",
+    "text": "Text",
+    "defaultText": "General tolerances: ±0.1"
+  },
+  "selection": {
+    "viewName": "View name",
+    "scale": "Scale",
+    "hidden": "Hidden edges",
+    "label": "Caption",
+    "editDims": "Edit dimensions",
+    "width": "Width (mm)"
+  },
+  "titleBlock": {
+    "title": "Title",
+    "titleLong": "Title / part",
+    "project": "Project",
+    "author": "Author",
+    "date": "Date",
+    "scale": "Scale",
+    "format": "Format",
+    "material": "Material",
+    "materialPlaceholder": "e.g. Aluminium 6061",
+    "units": "Units",
+    "auto": "auto",
+    "multiple": "Multiple",
+    "landscape": "landscape",
+    "portrait": "portrait"
+  },
+  "sheet": {
+    "empty": "Import an STL, then add views from the left panel",
+    "editHint": "Double-click to edit"
+  },
+  "editor": {
+    "create": "New dimensioned view",
+    "edit": "Edit view",
+    "computing": "Computing projection and hidden edges…",
+    "name": "View name",
+    "scale": "Scale",
+    "hidden": "Hidden edges (dashed)",
+    "rotate": "Rotate 90°",
+    "auto": "Auto dimensions",
+    "dims": "Dimensions ({n})",
+    "clear": "Clear all",
+    "noDims": "No dimensions. Use the tools above the drawing.",
+    "toggleRadial": "Toggle diameter / radius",
+    "tip": "Tip: type a text in a dimension to replace it (e.g. “40 ±0.1”). Leave empty for the measured value.",
+    "add": "Add to sheet",
+    "save": "Save",
+    "tools": {
+      "select": "Select",
+      "x": "Horizontal",
+      "y": "Vertical",
+      "aligned": "Aligned",
+      "circle": "Ø / R"
+    },
+    "hints": {
+      "select": "Click a dimension to select it, drag it to move it. Delete to remove it.",
+      "x": "Click two points (snapped), then place the dimension.",
+      "y": "Click two points (snapped), then place the dimension.",
+      "aligned": "Click two points: the dimension measures the true distance between them.",
+      "circle": "Click a circle (diameter) or an arc (radius). The click position orients the dimension."
+    }
+  },
+  "footer": {
+    "noWarranty": "No warranty",
+    "license": "AGPL-3.0 license",
+    "source": "Source code"
+  }
+}

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({

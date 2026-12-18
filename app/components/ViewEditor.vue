@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS -->
 <script setup lang="ts">
 import { Dialog, DialogPanel, DialogTitle, TransitionChild, TransitionRoot } from '@headlessui/vue'
 import { ArrowPathIcon, ArrowsRightLeftIcon, ArrowsUpDownIcon, CursorArrowRaysIcon, SparklesIcon, TrashIcon, XMarkIcon } from '@heroicons/vue/20/solid'
@@ -14,13 +15,14 @@ const emit = defineEmits<{ close: [] }>()
 const { state, geometry, sheetSize, addItem } = useProject()
 
 type Tool = 'select' | 'x' | 'y' | 'aligned' | 'circle'
-const TOOLS: { id: Tool; label: string; icon?: Component; text?: string; hint: string }[] = [
-  { id: 'select', label: 'Sélection', icon: CursorArrowRaysIcon, hint: 'Cliquez une cote pour la sélectionner, glissez-la pour la déplacer. Suppr pour l’effacer.' },
-  { id: 'x', label: 'Horizontale', icon: ArrowsRightLeftIcon, hint: 'Cliquez deux points (aimantés), puis placez la cote.' },
-  { id: 'y', label: 'Verticale', icon: ArrowsUpDownIcon, hint: 'Cliquez deux points (aimantés), puis placez la cote.' },
-  { id: 'aligned', label: 'Alignée', text: '⟋', hint: 'Cliquez deux points : la cote mesure la distance réelle entre eux.' },
-  { id: 'circle', label: 'Ø / R', text: 'Ø', hint: 'Cliquez un cercle (diamètre) ou un arc (rayon). La position du clic oriente la cote.' },
+const TOOLS: { id: Tool; icon?: Component; text?: string }[] = [
+  { id: 'select', icon: CursorArrowRaysIcon },
+  { id: 'x', icon: ArrowsRightLeftIcon },
+  { id: 'y', icon: ArrowsUpDownIcon },
+  { id: 'aligned', text: '⟋' },
+  { id: 'circle', text: 'Ø' },
 ]
+const { t } = useI18n()
 
 const busy = ref(false)
 const error = ref('')
@@ -77,7 +79,7 @@ async function compute() {
   await new Promise(r => setTimeout(r, 30)) // let the spinner paint before the heavy sync work
   try {
     const p = markRaw(projectMesh(geometry.value, view.value))
-    if (!p.visible.length) throw new Error('Aucune arête visible pour cette vue.')
+    if (!p.visible.length) throw new Error(t('errors.noEdges'))
     projection.value = p
     dims.value = autoDimensions(p)
     // same scale as the views already on the sheet keeps the drawing consistent
@@ -319,7 +321,7 @@ function save() {
 }
 
 const scaleOptions = SCALES.map(s => ({ value: s, label: scaleLabel(s) }))
-const hint = computed(() => TOOLS.find(t => t.id === tool.value)!.hint)
+const hint = computed(() => t(`editor.hints.${tool.value}`))
 </script>
 
 <template>
@@ -335,10 +337,10 @@ const hint = computed(() => TOOLS.find(t => t.id === tool.value)!.hint)
             <DialogPanel class="relative flex h-[90vh] w-full max-w-7xl flex-col overflow-hidden rounded-lg bg-white shadow-xl">
               <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
                 <DialogTitle class="text-base font-semibold text-gray-900">
-                  {{ mode === 'create' ? 'Nouvelle vue cotée' : 'Modifier la vue' }}
+                  {{ mode === 'create' ? t('editor.create') : t('editor.edit') }}
                 </DialogTitle>
                 <button type="button" :class="btnIcon" @click="emit('close')">
-                  <span class="sr-only">Fermer</span>
+                  <span class="sr-only">{{ t('common.close') }}</span>
                   <XMarkIcon class="size-5" />
                 </button>
               </div>
@@ -349,21 +351,21 @@ const hint = computed(() => TOOLS.find(t => t.id === tool.value)!.hint)
                   <div class="space-y-1.5 border-b border-gray-200 bg-white px-4 py-2">
                     <span class="isolate inline-flex rounded-md shadow-xs">
                       <button
-                        v-for="(t, i) in TOOLS"
-                        :key="t.id"
+                        v-for="(tl, i) in TOOLS"
+                        :key="tl.id"
                         type="button"
-                        :title="t.hint"
+                        :title="t(`editor.hints.${tl.id}`)"
                         :class="[
                           i === 0 ? 'rounded-l-md' : '-ml-px',
                           i === TOOLS.length - 1 ? 'rounded-r-md' : '',
-                          tool === t.id ? 'z-10 bg-indigo-600 text-white ring-indigo-600' : 'bg-white text-gray-900 ring-gray-300 hover:bg-gray-50',
+                          tool === tl.id ? 'z-10 bg-indigo-600 text-white ring-indigo-600' : 'bg-white text-gray-900 ring-gray-300 hover:bg-gray-50',
                           'relative inline-flex items-center gap-x-1.5 px-3 py-2 text-sm font-semibold ring-1 ring-inset focus:z-10',
                         ]"
-                        @click="tool = t.id"
+                        @click="tool = tl.id"
                       >
-                        <component :is="t.icon" v-if="t.icon" class="size-4" />
-                        <span v-else class="w-4 text-center font-bold">{{ t.text }}</span>
-                        {{ t.label }}
+                        <component :is="tl.icon" v-if="tl.icon" class="size-4" />
+                        <span v-else class="w-4 text-center font-bold">{{ tl.text }}</span>
+                        {{ t(`editor.tools.${tl.id}`) }}
                       </button>
                     </span>
                     <p class="truncate text-sm text-gray-500">{{ hint }}</p>
@@ -372,7 +374,7 @@ const hint = computed(() => TOOLS.find(t => t.id === tool.value)!.hint)
                   <div class="relative min-h-0 flex-1 p-4">
                     <div v-if="busy" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-sm text-gray-500">
                       <ArrowPathIcon class="size-8 animate-spin text-indigo-600" />
-                      Calcul de la projection et des arêtes cachées…
+                      {{ t('editor.computing') }}
                     </div>
                     <div v-else-if="error" class="m-auto max-w-md rounded-md bg-red-50 p-4 text-sm text-red-700">{{ error }}</div>
                     <svg
@@ -412,30 +414,30 @@ const hint = computed(() => TOOLS.find(t => t.id === tool.value)!.hint)
                 <aside class="flex w-80 shrink-0 flex-col border-l border-gray-200">
                   <div class="space-y-4 border-b border-gray-200 p-4">
                     <div>
-                      <label for="view-name" :class="label">Nom de la vue</label>
+                      <label for="view-name" :class="label">{{ t('editor.name') }}</label>
                       <input id="view-name" v-model="name" type="text" :class="[input, 'mt-2 w-full']" />
                     </div>
                     <div>
-                      <label for="view-scale" :class="label">Échelle</label>
+                      <label for="view-scale" :class="label">{{ t('editor.scale') }}</label>
                       <UiSelect id="view-scale" v-model="scale" :options="scaleOptions" class="mt-2" />
                     </div>
-                    <UiSwitch v-model="showHidden" label="Arêtes cachées (pointillés)" />
+                    <UiSwitch v-model="showHidden" :label="t('editor.hidden')" />
                     <div class="flex gap-2">
                       <button v-if="mode === 'create'" type="button" :class="[btnSecondary, 'flex-1']" :disabled="busy" @click="rotate">
-                        <ArrowPathIcon class="size-4" /> Pivoter 90°
+                        <ArrowPathIcon class="size-4" /> {{ t('editor.rotate') }}
                       </button>
                       <button type="button" :class="[btnSecondary, 'flex-1']" :disabled="!projection" @click="dims = autoDimensions(projection!)">
-                        <SparklesIcon class="size-4" /> Cotes auto
+                        <SparklesIcon class="size-4" /> {{ t('editor.auto') }}
                       </button>
                     </div>
                   </div>
 
                   <div class="flex items-center justify-between px-4 pt-4">
-                    <h3 class="text-sm font-semibold text-gray-900">Cotes ({{ dims.length }})</h3>
-                    <button v-if="dims.length" type="button" class="text-sm font-medium text-red-600 hover:text-red-500" @click="dims = []">Tout effacer</button>
+                    <h3 class="text-sm font-semibold text-gray-900">{{ t('editor.dims', { n: dims.length }) }}</h3>
+                    <button v-if="dims.length" type="button" class="text-sm font-medium text-red-600 hover:text-red-500" @click="dims = []">{{ t('editor.clear') }}</button>
                   </div>
                   <ul role="list" class="min-h-0 flex-1 divide-y divide-gray-100 overflow-y-auto px-4">
-                    <li v-if="!dims.length" class="py-6 text-center text-sm text-gray-500">Aucune cote. Utilisez les outils au-dessus du dessin.</li>
+                    <li v-if="!dims.length" class="py-6 text-center text-sm text-gray-500">{{ t('editor.noDims') }}</li>
                     <li
                       v-for="d in dims"
                       :key="d.id"
@@ -446,7 +448,7 @@ const hint = computed(() => TOOLS.find(t => t.id === tool.value)!.hint)
                       <button
                         v-if="d.kind !== 'linear'"
                         type="button"
-                        title="Basculer diamètre / rayon"
+                        :title="t('editor.toggleRadial')"
                         class="w-7 shrink-0 rounded bg-gray-100 py-1 text-xs font-bold text-gray-700 hover:bg-gray-200"
                         @click.stop="toggleRadial(d)"
                       >{{ d.kind === 'diameter' ? 'Ø' : 'R' }}</button>
@@ -454,20 +456,20 @@ const hint = computed(() => TOOLS.find(t => t.id === tool.value)!.hint)
                       <input
                         v-model="d.label"
                         type="text"
-                        :placeholder="dimText({ ...d, label: undefined })"
+                        :placeholder="dimText({ ...d, label: undefined }, t('decimal'))"
                         class="block min-w-0 flex-1 rounded-md bg-white px-2 py-1 text-sm text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-700 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600"
                       />
-                      <button type="button" :class="btnIcon" title="Supprimer" @click.stop="removeDim(d.id)">
+                      <button type="button" :class="btnIcon" :title="t('common.delete')" @click.stop="removeDim(d.id)">
                         <TrashIcon class="size-4" />
                       </button>
                     </li>
                   </ul>
-                  <p class="px-4 pb-2 text-xs text-gray-500">Astuce : tapez un texte dans une cote pour le remplacer (ex. « 40 ±0,1 »). Laissez vide pour la valeur mesurée.</p>
+                  <p class="px-4 pb-2 text-xs text-gray-500">{{ t('editor.tip') }}</p>
 
                   <div class="flex justify-end gap-3 border-t border-gray-200 px-4 py-3">
-                    <button type="button" :class="btnSecondary" @click="emit('close')">Annuler</button>
+                    <button type="button" :class="btnSecondary" @click="emit('close')">{{ t('common.cancel') }}</button>
                     <button type="button" :class="btnPrimary" :disabled="!projection || busy" @click="save">
-                      {{ mode === 'create' ? 'Ajouter au plan' : 'Enregistrer' }}
+                      {{ mode === 'create' ? t('editor.add') : t('editor.save') }}
                     </button>
                   </div>
                 </aside>

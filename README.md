@@ -11,11 +11,15 @@ Du fichier **STL** au **plan coté**, directement dans le navigateur.
    remplissez le cartouche (double-clic sur une case : le titre sert aussi de nom au fichier exporté).
 5. Exportez en **PDF vectoriel** ou en **PNG 300 dpi**.
 
-Aucune donnée ne quitte le navigateur : tout le calcul est fait côté client.
+Aucune donnée ne quitte le navigateur : tout le calcul est fait côté client. Le projet en cours
+(pièce, vues, cotes, cartouche) est sauvegardé automatiquement dans le navigateur (IndexedDB) et
+retrouvé au rechargement ; le bouton « Réinitialiser » efface tout.
+
+Interface disponible en français, anglais, allemand et espagnol (détection automatique, choix mémorisé).
 
 ## Stack
 
-- [Nuxt 4](https://nuxt.com) / Vue 3 en mode SPA statique (`ssr: false`)
+- [Nuxt 4](https://nuxt.com) / Vue 3 en mode SPA statique (`ssr: false`), [@nuxtjs/i18n](https://i18n.nuxtjs.org) (traductions dans `i18n/locales/`)
 - [Tailwind CSS v4](https://tailwindcss.com), composants dans le style Tailwind Plus, [Headless UI](https://headlessui.com), [Heroicons](https://heroicons.com)
 - [three.js](https://threejs.org) (lecture STL, vue 3D) + [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) (élimination des arêtes cachées)
 - [jsPDF](https://github.com/parallax/jsPDF) + [svg2pdf.js](https://github.com/yWorks/svg2pdf.js) (export PDF vectoriel)
@@ -51,14 +55,15 @@ pnpm wrangler deploy
 
 Ou en une commande : `pnpm run deploy`.
 
-### Mention « generated on »
+### Variables d'environnement (lues au build, le site étant statique)
 
-Chaque plan porte en bas à gauche la mention `generated on <site>` (lien cliquable dans le PDF).
-L'adresse vient de `NUXT_PUBLIC_SITE_URL`, lue **au moment du build** (site statique) ;
-par défaut `https://plancote.dromaderp.fr`. Une valeur vide retire la mention.
+| Variable | Rôle | Défaut |
+| --- | --- | --- |
+| `NUXT_PUBLIC_SITE_URL` | Mention `generated on <site>` en bas de chaque plan (lien cliquable dans le PDF). Vide = pas de mention. | `https://plancote.dromaderp.fr` |
+| `NUXT_PUBLIC_SOURCE_URL` | Lien « Code source » du pied de page (obligatoire pour un fork en ligne, AGPL §13). | vide |
 
 ```bash
-NUXT_PUBLIC_SITE_URL=https://mon-domaine.fr pnpm generate
+NUXT_PUBLIC_SITE_URL=https://mon-domaine.fr NUXT_PUBLIC_SOURCE_URL=https://github.com/moi/plancote pnpm generate
 ```
 
 ## Limites connues
@@ -70,4 +75,14 @@ NUXT_PUBLIC_SITE_URL=https://mon-domaine.fr pnpm generate
 
 ## Licence
 
-MIT, voir [LICENSE](LICENSE).
+[GNU AGPL-3.0-or-later](LICENSE) avec un terme additionnel d'attribution ([ADDITIONAL-TERMS](ADDITIONAL-TERMS), §7 de l'AGPL).
+
+- **Utiliser** le service ou le code : libre, y compris commercialement.
+- **Forker / réutiliser** : libre, à condition de publier le code source de votre version (y compris si elle est
+  seulement hébergée en ligne) et d'afficher visiblement « Based on Plancote — https://plancote.dromaderp.fr »
+  (pied de page ou écran « À propos »).
+- Un fork n'a **pas** à garder la mention « generated on plancote.dromaderp.fr » sur les plans exportés : il peut
+  afficher sa propre adresse via `NUXT_PUBLIC_SITE_URL`.
+
+Les plans produits sur le site officiel portent la mention « generated on plancote.dromaderp.fr » ; ils
+appartiennent à leurs auteurs (une licence logicielle ne s'applique pas aux fichiers produits par le programme).

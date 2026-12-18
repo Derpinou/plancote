@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 import { BufferAttribute, BufferGeometry, DoubleSide, Ray } from 'three'
 import { MeshBVH } from 'three-mesh-bvh'
 import type { Bounds2, Circle2, Projection, Vec2, Vec3, ViewSpec } from './types'

@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS -->
 <script setup lang="ts">
 // The drawing sheet, in paper mm. Anything marked data-ui is stripped from exports.
 import { STYLE } from '~/lib/render'
@@ -6,6 +7,7 @@ import { SHEET_MARGIN as MARGIN, TITLE_BLOCK as TB, itemBox, scaleLabel, type Sh
 const props = defineProps<{ zoom: number }>()
 const emit = defineEmits<{ edit: [id: string] }>()
 const { state, sheetSize, autoScale } = useProject()
+const { t } = useI18n()
 const svg = ref<SVGSVGElement>()
 defineExpose({ svg })
 
@@ -28,16 +30,16 @@ async function startEdit(key: TitleKey | null) {
 const tbX = computed(() => sheetSize.value.w - MARGIN - TB.w)
 const tbY = computed(() => sheetSize.value.h - MARGIN - TB.h)
 const cells = computed(() => {
-  const t = state.titleBlock
+  const tb = state.titleBlock
   return [
-    { key: 'title', x: 0, y: 0, w: 130, h: 12, label: 'Titre', value: t.title || state.fileName.replace(/\.stl$/i, ''), size: 5 },
-    { key: 'project', x: 0, y: 12, w: 65, h: 6, label: 'Projet', value: t.project },
-    { key: 'author', x: 65, y: 12, w: 65, h: 6, label: 'Auteur', value: t.author },
-    { key: 'date', x: 0, y: 18, w: 45, h: 6, label: 'Date', value: t.date },
-    { key: 'scale', x: 45, y: 18, w: 40, h: 6, label: 'Échelle', value: t.scale || autoScale.value },
-    { key: null, x: 85, y: 18, w: 45, h: 6, label: 'Format', value: `${state.format} ${state.portrait ? 'portrait' : 'paysage'}` },
-    { key: 'material', x: 0, y: 24, w: 85, h: 6, label: 'Matière', value: t.material },
-    { key: null, x: 85, y: 24, w: 45, h: 6, label: 'Unités', value: 'mm' },
+    { key: 'title', x: 0, y: 0, w: 130, h: 12, label: t('titleBlock.title'), value: tb.title || state.fileName.replace(/\.stl$/i, ''), size: 5 },
+    { key: 'project', x: 0, y: 12, w: 65, h: 6, label: t('titleBlock.project'), value: tb.project },
+    { key: 'author', x: 65, y: 12, w: 65, h: 6, label: t('titleBlock.author'), value: tb.author },
+    { key: 'date', x: 0, y: 18, w: 45, h: 6, label: t('titleBlock.date'), value: tb.date },
+    { key: 'scale', x: 45, y: 18, w: 40, h: 6, label: t('titleBlock.scale'), value: tb.scale || autoScale.value || t('titleBlock.multiple') },
+    { key: null, x: 85, y: 18, w: 45, h: 6, label: t('titleBlock.format'), value: `${state.format} ${t(state.portrait ? 'titleBlock.portrait' : 'titleBlock.landscape')}` },
+    { key: 'material', x: 0, y: 24, w: 85, h: 6, label: t('titleBlock.material'), value: tb.material },
+    { key: null, x: 85, y: 24, w: 45, h: 6, label: t('titleBlock.units'), value: 'mm' },
   ] as { key: TitleKey | null; x: number; y: number; w: number; h: number; label: string; value: string; size?: number }[]
 })
 
@@ -105,7 +107,7 @@ function onUp() {
         :style="c.key ? 'cursor: text' : undefined"
         @dblclick.stop="startEdit(c.key)"
       >
-        <title v-if="c.key" data-ui>Double-cliquez pour modifier</title>
+        <title v-if="c.key" data-ui>{{ t('sheet.editHint') }}</title>
         <rect v-if="c.key" data-ui :x="c.x" :y="c.y" :width="c.w" :height="c.h" fill="transparent" />
         <rect :x="c.x" :y="c.y" :width="c.w" :height="c.h" fill="none" stroke="#000" stroke-width="0.25" />
         <text :x="c.x + 1" :y="c.y + 2.1" font-size="1.8" fill="#555">{{ c.label }}</text>
@@ -113,7 +115,7 @@ function onUp() {
           <input
             :ref="setInput"
             v-model="state.titleBlock[c.key]"
-            :placeholder="c.key === 'title' ? state.fileName.replace(/\.stl$/i, '') : c.key === 'scale' ? `${autoScale} (auto)` : ''"
+            :placeholder="c.key === 'title' ? state.fileName.replace(/\.stl$/i, '') : c.key === 'scale' ? `${autoScale ?? t('titleBlock.multiple')} (${t('titleBlock.auto')})` : ''"
             :style="{ width: '100%', height: '100%', fontSize: `${(c.size ?? 3) * 0.9}px`, fontFamily: STYLE.font, padding: '0 0.5px', border: '0.3px solid #4f46e5', borderRadius: '0.5px', outline: 'none', background: '#eef2ff', boxSizing: 'border-box' }"
             @keydown.enter="editing = null"
             @keydown.esc="editing = null"
@@ -181,6 +183,6 @@ function onUp() {
       font-size="5"
       fill="#9ca3af"
       :font-family="STYLE.font"
-    >Importez un STL puis ajoutez des vues depuis le panneau de gauche</text>
+    >{{ t('sheet.empty') }}</text>
   </svg>
 </template>

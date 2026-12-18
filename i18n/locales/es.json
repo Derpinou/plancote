@@ -1,0 +1,151 @@
+{
+  "decimal": ",",
+  "meta": {
+    "title": "Plancote — del STL al plano acotado",
+    "description": "Importe un archivo STL, elija sus vistas, añada cotas y exporte el plano en PNG o PDF."
+  },
+  "app": {
+    "tagline": "Del archivo STL al plano acotado",
+    "language": "Idioma"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "delete": "Eliminar"
+  },
+  "reset": {
+    "button": "Restablecer",
+    "title": "¿Restablecer todo?",
+    "body": "Se borrarán la pieza, las vistas, las cotas y el cajetín. Esta acción no se puede deshacer.",
+    "confirm": "Borrar todo"
+  },
+  "save": {
+    "failed": "No se pudo guardar automáticamente: el almacenamiento del navegador puede estar lleno."
+  },
+  "step1": {
+    "title": "Importar la pieza",
+    "choose": "Elegir un archivo",
+    "orDrop": "o arrástrelo aquí",
+    "hint": "STL binario o ASCII, unidades en mm",
+    "example": "¿No tiene un archivo a mano? Pruebe con una pieza de ejemplo",
+    "change": "Cambiar",
+    "upAxis": "Parte superior de la pieza",
+    "axisZ": "Eje Z (Z-up)",
+    "axisY": "Eje Y (Y-up)",
+    "iso": "Vista iso",
+    "controls": "Arrastrar: girar · Rueda: zoom · Clic derecho: desplazar"
+  },
+  "errors": {
+    "notStl": "Solo se aceptan archivos .stl.",
+    "unreadable": "Archivo STL vacío o ilegible.",
+    "export": "Error al exportar: {msg}",
+    "noEdges": "Ninguna arista visible en esta vista."
+  },
+  "step2": {
+    "title": "Elegir la cara a acotar",
+    "pick": "Elegir una cara haciendo clic en la pieza",
+    "picking": "Haga clic en una cara de la pieza 3D…",
+    "selection": "Selección:",
+    "create": "Crear la vista acotada",
+    "add3d": "Añadir el render 3D (ángulo actual)"
+  },
+  "views": {
+    "top": "Superior",
+    "front": "Frontal",
+    "back": "Posterior",
+    "left": "Izquierda",
+    "right": "Derecha",
+    "bottom": "Inferior"
+  },
+  "viewNames": {
+    "top": "Vista superior",
+    "front": "Vista frontal",
+    "back": "Vista posterior",
+    "left": "Vista lateral izquierda",
+    "right": "Vista lateral derecha",
+    "bottom": "Vista inferior",
+    "face": "Vista normal a la cara"
+  },
+  "step3": {
+    "title": "Organizar y exportar",
+    "help": "Arrastre las vistas sobre la hoja (flechas del teclado para ajustar, Mayús = 10 mm). Doble clic en una vista para editar sus cotas, en una casilla del cajetín para rellenarla, y luego exporte en PNG o PDF."
+  },
+  "toolbar": {
+    "landscape": "Horizontal",
+    "portrait": "Vertical",
+    "titleBlock": "Cajetín",
+    "text": "Texto",
+    "zoomOut": "Alejar",
+    "fit": "Ajustar a la pantalla",
+    "zoomIn": "Acercar"
+  },
+  "item": {
+    "render3d": "Render 3D",
+    "text": "Texto",
+    "defaultText": "Tolerancias generales: ±0,1"
+  },
+  "selection": {
+    "viewName": "Nombre de la vista",
+    "scale": "Escala",
+    "hidden": "Aristas ocultas",
+    "label": "Leyenda",
+    "editDims": "Editar cotas",
+    "width": "Ancho (mm)"
+  },
+  "titleBlock": {
+    "title": "Título",
+    "titleLong": "Título / pieza",
+    "project": "Proyecto",
+    "author": "Autor",
+    "date": "Fecha",
+    "scale": "Escala",
+    "format": "Formato",
+    "material": "Material",
+    "materialPlaceholder": "p. ej. Aluminio 6061",
+    "units": "Unidades",
+    "auto": "auto",
+    "multiple": "Varias",
+    "landscape": "horizontal",
+    "portrait": "vertical"
+  },
+  "sheet": {
+    "empty": "Importe un STL y luego añada vistas desde el panel izquierdo",
+    "editHint": "Doble clic para editar"
+  },
+  "editor": {
+    "create": "Nueva vista acotada",
+    "edit": "Editar la vista",
+    "computing": "Calculando la proyección y las aristas ocultas…",
+    "name": "Nombre de la vista",
+    "scale": "Escala",
+    "hidden": "Aristas ocultas (discontinuas)",
+    "rotate": "Girar 90°",
+    "auto": "Cotas automáticas",
+    "dims": "Cotas ({n})",
+    "clear": "Borrar todo",
+    "noDims": "Sin cotas. Use las herramientas sobre el dibujo.",
+    "toggleRadial": "Alternar diámetro / radio",
+    "tip": "Consejo: escriba un texto en una cota para reemplazarla (p. ej. «40 ±0,1»). Déjelo vacío para el valor medido.",
+    "add": "Añadir al plano",
+    "save": "Guardar",
+    "tools": {
+      "select": "Selección",
+      "x": "Horizontal",
+      "y": "Vertical",
+      "aligned": "Alineada",
+      "circle": "Ø / R"
+    },
+    "hints": {
+      "select": "Haga clic en una cota para seleccionarla, arrástrela para moverla. Supr para eliminarla.",
+      "x": "Haga clic en dos puntos (imantados) y luego coloque la cota.",
+      "y": "Haga clic en dos puntos (imantados) y luego coloque la cota.",
+      "aligned": "Haga clic en dos puntos: la cota mide la distancia real entre ellos.",
+      "circle": "Haga clic en un círculo (diámetro) o un arco (radio). La posición del clic orienta la cota."
+    }
+  },
+  "footer": {
+    "noWarranty": "Sin garantía",
+    "license": "Licencia AGPL-3.0",
+    "source": "Código fuente"
+  }
+}

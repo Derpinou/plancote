@@ -1,0 +1,22 @@
+Plancote — additional terms under section 7 of the GNU Affero General Public License, version 3
+
+These terms supplement the license in the LICENSE file (AGPL-3.0-or-later) and
+apply to every file of this repository.
+
+(b) Attribution. Any work containing this material, including a modified
+    version that users interact with remotely over a network, must preserve a
+    visible author attribution in the Appropriate Legal Notices it displays
+    (for example in a footer or an "About" screen), reading:
+
+        Based on Plancote — https://plancote.dromaderp.fr
+
+    with a working link to that address.
+
+(c) Origin. Modified versions must be marked in reasonable ways as different
+    from the original and must not present themselves as the original
+    Plancote or as the service hosted at https://plancote.dromaderp.fr.
+    Using the name "Plancote" inside the attribution above is permitted.
+
+Not required: modified versions do NOT have to keep the "generated on ..."
+mention that the original service prints on exported drawings, nor any logo;
+they may print their own address there instead (NUXT_PUBLIC_SITE_URL).

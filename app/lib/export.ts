@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 // Sheet export: the sheet SVG is already in paper mm, so PDF is a 1:1 vector copy
 // and PNG is a raster at the requested DPI.
 
@@ -51,7 +52,7 @@ export async function exportPng(svg: SVGSVGElement, w: number, h: number, name: 
   ctx.fillRect(0, 0, canvas.width, canvas.height)
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
   const blob = await new Promise<Blob | null>(r => canvas.toBlob(r, 'image/png'))
-  if (!blob) throw new Error('Export PNG impossible (image trop grande ?)')
+  if (!blob) throw new Error('PNG export failed (image too large?)')
   const url = URL.createObjectURL(blob)
   download(url, `${name}.png`)
   setTimeout(() => URL.revokeObjectURL(url), 10_000)

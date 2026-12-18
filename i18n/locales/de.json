@@ -1,0 +1,151 @@
+{
+  "decimal": ",",
+  "meta": {
+    "title": "Plancote — von der STL-Datei zur bemaßten Zeichnung",
+    "description": "STL-Datei importieren, Ansichten wählen, Maße hinzufügen und die Zeichnung als PNG oder PDF exportieren."
+  },
+  "app": {
+    "tagline": "Von der STL-Datei zur bemaßten Zeichnung",
+    "language": "Sprache"
+  },
+  "common": {
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "delete": "Löschen"
+  },
+  "reset": {
+    "button": "Zurücksetzen",
+    "title": "Alles zurücksetzen?",
+    "body": "Bauteil, Ansichten, Maße und Schriftfeld werden gelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "confirm": "Alles löschen"
+  },
+  "save": {
+    "failed": "Automatisches Speichern fehlgeschlagen: Der Browserspeicher ist möglicherweise voll."
+  },
+  "step1": {
+    "title": "Bauteil importieren",
+    "choose": "Datei auswählen",
+    "orDrop": "oder hierher ziehen",
+    "hint": "Binäre oder ASCII-STL, Einheiten in mm",
+    "example": "Keine Datei zur Hand? Mit einem Beispielteil ausprobieren",
+    "change": "Ändern",
+    "upAxis": "Hochachse des Bauteils",
+    "axisZ": "Z-Achse (Z-up)",
+    "axisY": "Y-Achse (Y-up)",
+    "iso": "Iso-Ansicht",
+    "controls": "Ziehen: drehen · Mausrad: zoomen · Rechtsklick: verschieben"
+  },
+  "errors": {
+    "notStl": "Nur .stl-Dateien werden akzeptiert.",
+    "unreadable": "Leere oder unlesbare STL-Datei.",
+    "export": "Export fehlgeschlagen: {msg}",
+    "noEdges": "Keine sichtbare Kante in dieser Ansicht."
+  },
+  "step2": {
+    "title": "Zu bemaßende Fläche wählen",
+    "pick": "Fläche durch Klick auf das Bauteil wählen",
+    "picking": "Klicken Sie auf eine Fläche des 3D-Bauteils…",
+    "selection": "Auswahl:",
+    "create": "Bemaßte Ansicht erstellen",
+    "add3d": "3D-Darstellung hinzufügen (aktueller Winkel)"
+  },
+  "views": {
+    "top": "Oben",
+    "front": "Vorne",
+    "back": "Hinten",
+    "left": "Links",
+    "right": "Rechts",
+    "bottom": "Unten"
+  },
+  "viewNames": {
+    "top": "Draufsicht",
+    "front": "Vorderansicht",
+    "back": "Rückansicht",
+    "left": "Seitenansicht von links",
+    "right": "Seitenansicht von rechts",
+    "bottom": "Untersicht",
+    "face": "Normalansicht der Fläche"
+  },
+  "step3": {
+    "title": "Anordnen und exportieren",
+    "help": "Ziehen Sie die Ansichten auf das Blatt (Pfeiltasten zum Feinjustieren, Umschalt = 10 mm). Doppelklick auf eine Ansicht, um ihre Maße zu bearbeiten, auf ein Feld im Schriftfeld, um es auszufüllen, dann als PNG oder PDF exportieren."
+  },
+  "toolbar": {
+    "landscape": "Querformat",
+    "portrait": "Hochformat",
+    "titleBlock": "Schriftfeld",
+    "text": "Text",
+    "zoomOut": "Verkleinern",
+    "fit": "An Bildschirm anpassen",
+    "zoomIn": "Vergrößern"
+  },
+  "item": {
+    "render3d": "3D-Darstellung",
+    "text": "Text",
+    "defaultText": "Allgemeintoleranzen: ±0,1"
+  },
+  "selection": {
+    "viewName": "Name der Ansicht",
+    "scale": "Maßstab",
+    "hidden": "Verdeckte Kanten",
+    "label": "Beschriftung",
+    "editDims": "Maße bearbeiten",
+    "width": "Breite (mm)"
+  },
+  "titleBlock": {
+    "title": "Benennung",
+    "titleLong": "Benennung / Bauteil",
+    "project": "Projekt",
+    "author": "Ersteller",
+    "date": "Datum",
+    "scale": "Maßstab",
+    "format": "Format",
+    "material": "Werkstoff",
+    "materialPlaceholder": "z. B. Aluminium 6061",
+    "units": "Einheiten",
+    "auto": "auto",
+    "multiple": "Mehrere",
+    "landscape": "quer",
+    "portrait": "hoch"
+  },
+  "sheet": {
+    "empty": "STL-Datei importieren und dann Ansichten über die linke Leiste hinzufügen",
+    "editHint": "Zum Bearbeiten doppelklicken"
+  },
+  "editor": {
+    "create": "Neue bemaßte Ansicht",
+    "edit": "Ansicht bearbeiten",
+    "computing": "Berechnung der Projektion und der verdeckten Kanten…",
+    "name": "Name der Ansicht",
+    "scale": "Maßstab",
+    "hidden": "Verdeckte Kanten (gestrichelt)",
+    "rotate": "90° drehen",
+    "auto": "Automatische Maße",
+    "dims": "Maße ({n})",
+    "clear": "Alle löschen",
+    "noDims": "Keine Maße. Verwenden Sie die Werkzeuge über der Zeichnung.",
+    "toggleRadial": "Durchmesser / Radius umschalten",
+    "tip": "Tipp: Geben Sie einen Text in ein Maß ein, um es zu ersetzen (z. B. „40 ±0,1“). Leer lassen für den gemessenen Wert.",
+    "add": "Zum Blatt hinzufügen",
+    "save": "Speichern",
+    "tools": {
+      "select": "Auswahl",
+      "x": "Horizontal",
+      "y": "Vertikal",
+      "aligned": "Ausgerichtet",
+      "circle": "Ø / R"
+    },
+    "hints": {
+      "select": "Klicken Sie auf ein Maß, um es auszuwählen, ziehen Sie es, um es zu verschieben. Entf zum Löschen.",
+      "x": "Zwei Punkte anklicken (magnetisch), dann das Maß platzieren.",
+      "y": "Zwei Punkte anklicken (magnetisch), dann das Maß platzieren.",
+      "aligned": "Zwei Punkte anklicken: Das Maß zeigt den tatsächlichen Abstand zwischen ihnen.",
+      "circle": "Einen Kreis (Durchmesser) oder Bogen (Radius) anklicken. Die Klickposition richtet das Maß aus."
+    }
+  },
+  "footer": {
+    "noWarranty": "Ohne Gewährleistung",
+    "license": "Lizenz AGPL-3.0",
+    "source": "Quellcode"
+  }
+}

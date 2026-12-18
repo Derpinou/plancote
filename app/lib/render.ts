@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 // Paper-space geometry for drawings: everything returned here is in paper mm,
 // origin at the drawing's bbox center, y DOWN (SVG convention).
 import type { Dimension, Projection, Vec2 } from './types'
@@ -69,10 +70,12 @@ function arrow(tip: Vec2, dir: Vec2): [Vec2, Vec2, Vec2] {
   return [tip, add(base, mul(n, STYLE.arrowHalfWidth)), sub(base, mul(n, STYLE.arrowHalfWidth))]
 }
 
-export function dimText(d: Dimension): string {
+export function dimText(d: Dimension, sep = ','): string {
   if (d.label) return d.label
-  const v = formatValue(dimensionValue(d))
-  return d.kind === 'diameter' ? `Ø${v}` : d.kind === 'radius' ? `R${v}` : v
+  const v = formatValue(dimensionValue(d), sep)
+  if (d.kind === 'linear') return v
+  const txt = d.kind === 'diameter' ? `Ø${v}` : `R${v}`
+  return d.count && d.count > 1 ? `${d.count}× ${txt}` : txt
 }
 
 /** Extension line from a measured point toward the dimension line, with ISO gap and overshoot. */
@@ -96,8 +99,8 @@ function dimLine(p1: Vec2, p2: Vec2, g: DimGraphic) {
   }
 }
 
-export function dimGraphic(d: Dimension, map: Mapper, s: number): DimGraphic {
-  const value = dimText(d)
+export function dimGraphic(d: Dimension, map: Mapper, s: number, sep = ','): DimGraphic {
+  const value = dimText(d, sep)
   const g: DimGraphic = { lines: [], arrows: [], text: { x: 0, y: 0, rot: 0, anchor: 'middle', value }, extent: [] }
 
   if (d.kind === 'linear') {
