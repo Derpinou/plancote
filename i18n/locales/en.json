@@ -1,8 +1,9 @@
 {
   "decimal": ".",
   "meta": {
-    "title": "Plancote — from STL to dimensioned drawing",
-    "description": "Import an STL file, pick your views, add dimensions and export the drawing as PNG or PDF."
+    "title": "Plancote — Convert STL to a dimensioned drawing",
+    "description": "Free online tool to turn an STL file into a dimensioned technical drawing: views, hidden lines, automatic dimensions, PDF or PNG export.",
+    "ogAlt": "Plancote: a dimensioned technical drawing generated from an STL file"
   },
   "app": {
     "tagline": "From STL file to dimensioned drawing",
@@ -26,14 +27,15 @@
     "title": "Import the part",
     "choose": "Choose a file",
     "orDrop": "or drop it here",
-    "hint": "Binary or ASCII STL, units in mm",
+    "hint": "Binary or ASCII STL",
     "example": "No file at hand? Try with an example part",
     "change": "Change",
     "upAxis": "Part up axis",
     "axisZ": "Z axis (Z-up)",
     "axisY": "Y axis (Y-up)",
     "iso": "Iso view",
-    "controls": "Drag: rotate · Wheel: zoom · Right-click: pan"
+    "controls": "Drag: rotate · Wheel: zoom · Right-click: pan",
+    "fileUnit": "File unit"
   },
   "errors": {
     "notStl": "Only .stl files are accepted.",
@@ -77,7 +79,10 @@
     "text": "Text",
     "zoomOut": "Zoom out",
     "fit": "Fit to screen",
-    "zoomIn": "Zoom in"
+    "zoomIn": "Zoom in",
+    "units": "Drawing units",
+    "format": "Sheet size",
+    "orientation": "Orientation"
   },
   "item": {
     "render3d": "3D render",
@@ -147,5 +152,10 @@
     "noWarranty": "No warranty",
     "license": "AGPL-3.0 license",
     "source": "Source code"
+  },
+  "units": {
+    "mm": "Millimetres (mm)",
+    "cm": "Centimetres (cm)",
+    "in": "Inches (in)"
   }
 }

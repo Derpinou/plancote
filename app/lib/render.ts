@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 // Paper-space geometry for drawings: everything returned here is in paper mm,
 // origin at the drawing's bbox center, y DOWN (SVG convention).
-import type { Dimension, Projection, Vec2 } from './types'
+import type { Dimension, Projection, Unit, Vec2 } from './types'
 import { dimensionValue, formatValue } from './dimensions'
 
 export const STYLE = {
@@ -70,9 +70,15 @@ function arrow(tip: Vec2, dir: Vec2): [Vec2, Vec2, Vec2] {
   return [tip, add(base, mul(n, STYLE.arrowHalfWidth)), sub(base, mul(n, STYLE.arrowHalfWidth))]
 }
 
-export function dimText(d: Dimension, sep = ','): string {
+export interface NumberFormat {
+  sep: string
+  unit: Unit
+}
+const MM: NumberFormat = { sep: ',', unit: 'mm' }
+
+export function dimText(d: Dimension, fmt: NumberFormat = MM): string {
   if (d.label) return d.label
-  const v = formatValue(dimensionValue(d), sep)
+  const v = formatValue(dimensionValue(d), fmt.sep, fmt.unit)
   if (d.kind === 'linear') return v
   const txt = d.kind === 'diameter' ? `Ø${v}` : `R${v}`
   return d.count && d.count > 1 ? `${d.count}× ${txt}` : txt
@@ -99,8 +105,8 @@ function dimLine(p1: Vec2, p2: Vec2, g: DimGraphic) {
   }
 }
 
-export function dimGraphic(d: Dimension, map: Mapper, s: number, sep = ','): DimGraphic {
-  const value = dimText(d, sep)
+export function dimGraphic(d: Dimension, map: Mapper, s: number, fmt: NumberFormat = MM): DimGraphic {
+  const value = dimText(d, fmt)
   const g: DimGraphic = { lines: [], arrows: [], text: { x: 0, y: 0, rot: 0, anchor: 'middle', value }, extent: [] }
 
   if (d.kind === 'linear') {

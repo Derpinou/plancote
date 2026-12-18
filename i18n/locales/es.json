@@ -1,8 +1,9 @@
 {
   "decimal": ",",
   "meta": {
-    "title": "Plancote — del STL al plano acotado",
-    "description": "Importe un archivo STL, elija sus vistas, añada cotas y exporte el plano en PNG o PDF."
+    "title": "Plancote — Convertir STL en plano técnico acotado",
+    "description": "Herramienta gratuita para convertir un archivo STL en un plano técnico acotado: vistas, aristas ocultas, cotas automáticas, PDF o PNG.",
+    "ogAlt": "Plancote: un plano técnico acotado generado a partir de un archivo STL"
   },
   "app": {
     "tagline": "Del archivo STL al plano acotado",
@@ -26,14 +27,15 @@
     "title": "Importar la pieza",
     "choose": "Elegir un archivo",
     "orDrop": "o arrástrelo aquí",
-    "hint": "STL binario o ASCII, unidades en mm",
+    "hint": "STL binario o ASCII",
     "example": "¿No tiene un archivo a mano? Pruebe con una pieza de ejemplo",
     "change": "Cambiar",
     "upAxis": "Parte superior de la pieza",
     "axisZ": "Eje Z (Z-up)",
     "axisY": "Eje Y (Y-up)",
     "iso": "Vista iso",
-    "controls": "Arrastrar: girar · Rueda: zoom · Clic derecho: desplazar"
+    "controls": "Arrastrar: girar · Rueda: zoom · Clic derecho: desplazar",
+    "fileUnit": "Unidad del archivo"
   },
   "errors": {
     "notStl": "Solo se aceptan archivos .stl.",
@@ -77,7 +79,10 @@
     "text": "Texto",
     "zoomOut": "Alejar",
     "fit": "Ajustar a la pantalla",
-    "zoomIn": "Acercar"
+    "zoomIn": "Acercar",
+    "units": "Unidades del plano",
+    "format": "Formato de hoja",
+    "orientation": "Orientación"
   },
   "item": {
     "render3d": "Render 3D",
@@ -147,5 +152,10 @@
     "noWarranty": "Sin garantía",
     "license": "Licencia AGPL-3.0",
     "source": "Código fuente"
+  },
+  "units": {
+    "mm": "Milímetros (mm)",
+    "cm": "Centímetros (cm)",
+    "in": "Pulgadas (in)"
   }
 }

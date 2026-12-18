@@ -39,7 +39,7 @@ const cells = computed(() => {
     { key: 'scale', x: 45, y: 18, w: 40, h: 6, label: t('titleBlock.scale'), value: tb.scale || autoScale.value || t('titleBlock.multiple') },
     { key: null, x: 85, y: 18, w: 45, h: 6, label: t('titleBlock.format'), value: `${state.format} ${t(state.portrait ? 'titleBlock.portrait' : 'titleBlock.landscape')}` },
     { key: 'material', x: 0, y: 24, w: 85, h: 6, label: t('titleBlock.material'), value: tb.material },
-    { key: null, x: 85, y: 24, w: 45, h: 6, label: t('titleBlock.units'), value: 'mm' },
+    { key: null, x: 85, y: 24, w: 45, h: 6, label: t('titleBlock.units'), value: state.units },
   ] as { key: TitleKey | null; x: number; y: number; w: number; h: number; label: string; value: string; size?: number }[]
 })
 

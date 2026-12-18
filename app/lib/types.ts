@@ -3,6 +3,8 @@
 // The SVG renderer flips y; nothing else should.
 
 export type Vec2 = [number, number]
+/** Unit shown on the drawing; geometry is always stored in mm. */
+export type Unit = 'mm' | 'in'
 export type Vec3 = [number, number, number]
 
 /** Camera looks along `dir` (from the eye toward the part); `up` is screen-up. */

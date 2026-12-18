@@ -1,8 +1,9 @@
 {
   "decimal": ",",
   "meta": {
-    "title": "Plancote — von der STL-Datei zur bemaßten Zeichnung",
-    "description": "STL-Datei importieren, Ansichten wählen, Maße hinzufügen und die Zeichnung als PNG oder PDF exportieren."
+    "title": "Plancote — STL in bemaßte technische Zeichnung umwandeln",
+    "description": "Kostenlos online: STL-Datei in eine bemaßte technische Zeichnung umwandeln – Ansichten, verdeckte Kanten, Maße, Export als PDF oder PNG.",
+    "ogAlt": "Plancote: eine bemaßte technische Zeichnung aus einer STL-Datei"
   },
   "app": {
     "tagline": "Von der STL-Datei zur bemaßten Zeichnung",
@@ -26,14 +27,15 @@
     "title": "Bauteil importieren",
     "choose": "Datei auswählen",
     "orDrop": "oder hierher ziehen",
-    "hint": "Binäre oder ASCII-STL, Einheiten in mm",
+    "hint": "Binäre oder ASCII-STL",
     "example": "Keine Datei zur Hand? Mit einem Beispielteil ausprobieren",
     "change": "Ändern",
     "upAxis": "Hochachse des Bauteils",
     "axisZ": "Z-Achse (Z-up)",
     "axisY": "Y-Achse (Y-up)",
     "iso": "Iso-Ansicht",
-    "controls": "Ziehen: drehen · Mausrad: zoomen · Rechtsklick: verschieben"
+    "controls": "Ziehen: drehen · Mausrad: zoomen · Rechtsklick: verschieben",
+    "fileUnit": "Dateieinheit"
   },
   "errors": {
     "notStl": "Nur .stl-Dateien werden akzeptiert.",
@@ -77,7 +79,10 @@
     "text": "Text",
     "zoomOut": "Verkleinern",
     "fit": "An Bildschirm anpassen",
-    "zoomIn": "Vergrößern"
+    "zoomIn": "Vergrößern",
+    "units": "Zeichnungseinheit",
+    "format": "Blattformat",
+    "orientation": "Ausrichtung"
   },
   "item": {
     "render3d": "3D-Darstellung",
@@ -147,5 +152,10 @@
     "noWarranty": "Ohne Gewährleistung",
     "license": "Lizenz AGPL-3.0",
     "source": "Quellcode"
+  },
+  "units": {
+    "mm": "Millimeter (mm)",
+    "cm": "Zentimeter (cm)",
+    "in": "Zoll (in)"
   }
 }

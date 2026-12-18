@@ -168,7 +168,7 @@ describe('dimensions', () => {
     const dia = dims.filter(d => d.kind === 'diameter')
     expect(dia).toHaveLength(2)
     expect(dia.map(d => dimText(d)).sort()).toEqual(['2× Ø8', 'Ø4'])
-    expect(dimText(dia.find(d => d.kind === 'diameter' && d.count === 2)!, '.')).toBe('2× Ø8')
+    expect(dimText(dia.find(d => d.kind === 'diameter' && d.count === 2)!, { sep: '.', unit: 'in' })).toBe('2× Ø0.315')
   })
 
   it('formats values French style', () => {
@@ -182,6 +182,9 @@ describe('dimensions', () => {
     expect(formatValue(34.987)).toBe('35')
     expect(formatValue(12.47)).toBe('12,47')
     expect(formatValue(6.35, '.')).toBe('6.35')
+    // inches: 3 decimals, tessellation snap applied in mm first (39,99 mm → 40 mm → 1.575 in)
+    expect(formatValue(25.4, '.', 'in')).toBe('1')
+    expect(formatValue(39.99, '.', 'in')).toBe('1.575')
   })
 
   it('fans out leaders of concentric circles', () => {

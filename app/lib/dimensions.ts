@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
-import type { Circle2, Dimension, Projection, Vec2 } from './types'
+import type { Circle2, Dimension, Projection, Unit, Vec2 } from './types'
 
 let counter = 0
 export function newId(): string {
@@ -71,11 +71,12 @@ export function dimensionValue(d: Dimension): number {
   return Math.hypot(dx, dy)
 }
 
-/** Max 2 decimals, no trailing zeros, locale decimal separator ("12,5", "40", "6,35"). */
-export function formatValue(v: number, sep = ','): string {
+/** A length given in mm, shown in `unit`: mm with max 2 decimals, inches with max 3; no trailing zeros, locale separator. */
+export function formatValue(v: number, sep = ',', unit: Unit = 'mm'): string {
   // STL facets never quite reach a cylinder's true extent (39,99 for Ø40): snap within 0.02 to the 0.1 grid.
   // shortcut: a true 12.49 also shows "12,5"; upgrade to a per-drawing precision setting if that bites.
   const r = Math.round(v * 10) / 10
   if (Math.abs(v - r) < 0.02) v = r
-  return String(Number(v.toFixed(2))).replace('.', sep)
+  if (unit === 'in') v /= 25.4
+  return String(Number(v.toFixed(unit === 'in' ? 3 : 2))).replace('.', sep)
 }

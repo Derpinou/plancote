@@ -2,14 +2,14 @@
 
 Du fichier **STL** au **plan coté**, directement dans le navigateur.
 
-1. Importez un STL (binaire ou ASCII, unités en mm).
+1. Importez un STL (binaire ou ASCII) et indiquez son unité (mm, cm ou pouces : le format STL n'en stocke pas).
 2. Choisissez la face à coter : vues standard (dessus, face, droite…) ou clic sur une face de la pièce 3D.
 3. Vérifiez la vue 2D générée : arêtes visibles, arêtes cachées en pointillés, cotes automatiques
    (encombrement, diamètres, rayons). Ajoutez vos propres cotes (horizontale, verticale, alignée, Ø/R),
    déplacez-les, remplacez leur texte (ex. `40 ±0,1`).
 4. Ajoutez autant de vues que nécessaire, plus un rendu 3D, disposez-les sur la feuille (A4 → A2),
    remplissez le cartouche (double-clic sur une case : le titre sert aussi de nom au fichier exporté).
-5. Exportez en **PDF vectoriel** ou en **PNG 300 dpi**.
+5. Exportez en **PDF vectoriel** ou en **PNG 300 dpi**, coté en millimètres ou en pouces (choix « Unités du plan »).
 
 Aucune donnée ne quitte le navigateur : tout le calcul est fait côté client. Le projet en cours
 (pièce, vues, cotes, cartouche) est sauvegardé automatiquement dans le navigateur (IndexedDB) et
@@ -19,7 +19,8 @@ Interface disponible en français, anglais, allemand et espagnol (détection aut
 
 ## Stack
 
-- [Nuxt 4](https://nuxt.com) / Vue 3 en mode SPA statique (`ssr: false`), [@nuxtjs/i18n](https://i18n.nuxtjs.org) (traductions dans `i18n/locales/`)
+- [Nuxt 4](https://nuxt.com) / Vue 3, site statique : chaque langue est pré-rendue en HTML (`/`, `/en`, `/de`, `/es`), puis l'app tourne dans le navigateur
+- [@nuxtjs/i18n](https://i18n.nuxtjs.org) (traductions dans `i18n/locales/`, liste des langues dans `i18n/locales.ts`)
 - [Tailwind CSS v4](https://tailwindcss.com), composants dans le style Tailwind Plus, [Headless UI](https://headlessui.com), [Heroicons](https://heroicons.com)
 - [three.js](https://threejs.org) (lecture STL, vue 3D) + [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) (élimination des arêtes cachées)
 - [jsPDF](https://github.com/parallax/jsPDF) + [svg2pdf.js](https://github.com/yWorks/svg2pdf.js) (export PDF vectoriel)
@@ -53,13 +54,24 @@ pnpm generate
 pnpm wrangler deploy
 ```
 
-Ou en une commande : `pnpm run deploy`.
+Ou en une commande : `pnpm run deploy`. `wrangler.jsonc` sert `/en` sans barre finale (URL canonique) et renvoie
+un vrai 404 pour les adresses inconnues.
+
+### SEO
+
+- Une URL par langue, pré-rendue avec titre, description, `canonical`, `hreflang` (+ `x-default`), Open Graph,
+  Twitter Card et données structurées JSON-LD (`WebApplication`).
+- `robots.txt` et `sitemap.xml` (avec les alternates de langue) générés au build depuis `NUXT_PUBLIC_SITE_URL`.
+- Pas de redirection automatique selon la langue du navigateur (recommandation Google) : le sélecteur de langue
+  change d'URL.
+- Image de partage `public/og-image.png` (1200×630) et `apple-touch-icon.png` : sources dans `scripts/assets/`,
+  conversion sous macOS avec `sips -s format png scripts/assets/og-image.svg --out public/og-image.png`.
 
 ### Variables d'environnement (lues au build, le site étant statique)
 
 | Variable | Rôle | Défaut |
 | --- | --- | --- |
-| `NUXT_PUBLIC_SITE_URL` | Mention `generated on <site>` en bas de chaque plan (lien cliquable dans le PDF). Vide = pas de mention. | `https://plancote.dromaderp.fr` |
+| `NUXT_PUBLIC_SITE_URL` | Adresse publique : mention `generated on <site>` sur les plans, URL canoniques, hreflang, Open Graph, `sitemap.xml`. Vide = pas de mention. | `https://plancote.dromaderp.fr` |
 | `NUXT_PUBLIC_SOURCE_URL` | Lien « Code source » du pied de page (obligatoire pour un fork en ligne, AGPL §13). | vide |
 
 ```bash

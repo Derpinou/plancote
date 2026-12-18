@@ -16,11 +16,12 @@ const props = defineProps<{
 const emit = defineEmits<{ dimDown: [id: string, e: PointerEvent] }>()
 
 const { t } = useI18n()
+const { state } = useProject()
 const map = computed(() => makeMapper(props.projection, props.scale))
 const visiblePath = computed(() => polylinePath(props.projection.visible, map.value))
 const hiddenPath = computed(() => (props.showHidden ? polylinePath(props.projection.hidden, map.value) : ''))
 const centerPath = computed(() => segPath(centerLines(props.projection, map.value, props.scale)))
-const graphics = computed(() => props.dims.map(d => ({ d, g: dimGraphic(d, map.value, props.scale, t('decimal')) })))
+const graphics = computed(() => props.dims.map(d => ({ d, g: dimGraphic(d, map.value, props.scale, { sep: t('decimal'), unit: state.units }) })))
 
 function segPath(segs: [Vec2, Vec2][]) {
   return segs.map(([a, b]) => `M${a[0].toFixed(3)} ${a[1].toFixed(3)}L${b[0].toFixed(3)} ${b[1].toFixed(3)}`).join('')

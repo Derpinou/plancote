@@ -1,8 +1,9 @@
 {
   "decimal": ",",
   "meta": {
-    "title": "Plancote — du STL au plan coté",
-    "description": "Importez un fichier STL, choisissez vos vues, ajoutez les cotes et exportez le plan en PNG ou PDF."
+    "title": "Plancote — Convertir un STL en plan technique coté",
+    "description": "Convertissez gratuitement un fichier STL en plan technique coté : vues, arêtes cachées, cotes automatiques, export PDF ou PNG, dans le navigateur.",
+    "ogAlt": "Plancote : un plan technique coté généré à partir d’un fichier STL"
   },
   "app": {
     "tagline": "Du fichier STL au plan coté",
@@ -26,14 +27,15 @@
     "title": "Importer la pièce",
     "choose": "Choisir un fichier",
     "orDrop": "ou glissez-le ici",
-    "hint": "STL binaire ou ASCII, unités en mm",
+    "hint": "STL binaire ou ASCII",
     "example": "Pas de fichier sous la main ? Essayer avec une pièce d’exemple",
     "change": "Changer",
     "upAxis": "Haut de la pièce",
     "axisZ": "Axe Z (Z-up)",
     "axisY": "Axe Y (Y-up)",
     "iso": "Vue iso",
-    "controls": "Clic-glisser : tourner · Molette : zoom · Clic droit : déplacer"
+    "controls": "Clic-glisser : tourner · Molette : zoom · Clic droit : déplacer",
+    "fileUnit": "Unité du fichier"
   },
   "errors": {
     "notStl": "Seuls les fichiers .stl sont acceptés.",
@@ -77,7 +79,10 @@
     "text": "Texte",
     "zoomOut": "Dézoomer",
     "fit": "Ajuster à l’écran",
-    "zoomIn": "Zoomer"
+    "zoomIn": "Zoomer",
+    "units": "Unités du plan",
+    "format": "Format de la feuille",
+    "orientation": "Orientation"
   },
   "item": {
     "render3d": "Rendu 3D",
@@ -147,5 +152,10 @@
     "noWarranty": "Sans garantie",
     "license": "Licence AGPL-3.0",
     "source": "Code source"
+  },
+  "units": {
+    "mm": "Millimètres (mm)",
+    "cm": "Centimètres (cm)",
+    "in": "Pouces (in)"
   }
 }

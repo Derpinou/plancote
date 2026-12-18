@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
 import type { BufferGeometry } from 'three'
-import type { Dimension, Projection, ViewSpec } from '~/lib/types'
+import type { Dimension, Projection, Unit, ViewSpec } from '~/lib/types'
 import { drawingBox, textWidth, type Box } from '~/lib/render'
 import { idbClear, idbGet, idbSet } from '~/lib/storage'
 
@@ -76,10 +76,19 @@ export function itemBox(it: SheetItem): Box {
   return { x: 0, y: -it.size, w: Math.max(...lines.map(l => textWidth(l, it.size))), h: lines.length * it.size * 1.3 }
 }
 
+export const FILE_UNITS = { mm: 1, cm: 10, in: 25.4 } as const
+export type FileUnit = keyof typeof FILE_UNITS
+
+const today = () => new Date().toLocaleDateString(navigator.language)
+
 function freshState() {
   return {
     fileName: '',
     upAxis: 'Z' as 'Z' | 'Y',
+    /** unit of the numbers stored in the STL (the format has none) */
+    fileUnit: 'mm' as FileUnit,
+    /** unit shown on the drawing */
+    units: 'mm' as Unit,
     format: 'A4' as Format,
     portrait: false,
     items: [] as SheetItem[],
@@ -88,7 +97,7 @@ function freshState() {
       title: '',
       project: '',
       author: '',
-      date: new Date().toLocaleDateString(navigator.language),
+      date: '', // filled on the client (prerendered HTML must not carry the build date)
       material: '',
       scale: '', // empty = automatic
     },
@@ -98,6 +107,8 @@ function freshState() {
 // Module singleton: the app is a client-only SPA, so a shared reactive store is enough.
 const state = reactive(freshState())
 const geometry = shallowRef<BufferGeometry | null>(null)
+/** STL as parsed, before unit/axis transform; module-level so it survives the page remount on language change. */
+export const source: { geometry: BufferGeometry | null } = { geometry: null }
 const saveFailed = ref(false)
 
 // ---- persistence: the whole project survives a page reload (IndexedDB) ----------
@@ -131,6 +142,7 @@ export async function restoreProject(): Promise<ArrayBuffer | undefined> {
       for (const it of data.items ?? []) if (it.type === 'view') it.projection = markRaw(it.projection)
       Object.assign(state, freshState(), data, { selectedId: null })
     }
+    state.titleBlock.date ||= today()
     return stl
   } catch (e) {
     console.warn('Plancote: could not restore the saved project', e)
@@ -151,6 +163,7 @@ export async function saveStl(bytes: ArrayBuffer) {
 /** Erases the part, the sheet and the saved copy. */
 export async function resetProject() {
   Object.assign(state, freshState())
+  state.titleBlock.date = today()
   geometry.value = null
   await idbClear()
 }

@@ -456,7 +456,7 @@ const hint = computed(() => t(`editor.hints.${tool.value}`))
                       <input
                         v-model="d.label"
                         type="text"
-                        :placeholder="dimText({ ...d, label: undefined }, t('decimal'))"
+                        :placeholder="dimText({ ...d, label: undefined }, { sep: t('decimal'), unit: state.units })"
                         class="block min-w-0 flex-1 rounded-md bg-white px-2 py-1 text-sm text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-700 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600"
                       />
                       <button type="button" :class="btnIcon" :title="t('common.delete')" @click.stop="removeDim(d.id)">

@@ -6,6 +6,9 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": ".output/public",
-    "not_found_handling": "single-page-application"
+    // pages are prerendered as /en/index.html: serve them at /en (the canonical URL), not /en/
+    "html_handling": "drop-trailing-slash",
+    // unknown URLs get a real 404 (no duplicate content for search engines)
+    "not_found_handling": "404-page"
   }
 }
