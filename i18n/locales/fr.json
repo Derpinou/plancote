@@ -1,7 +1,7 @@
 {
   "decimal": ",",
   "meta": {
-    "title": "Plancote — Convertir un STL en plan technique coté",
+    "title": "Plancote : convertir un STL en plan technique coté",
     "description": "Convertissez gratuitement un fichier STL en plan technique coté : vues, arêtes cachées, cotes automatiques, export PDF ou PNG, dans le navigateur.",
     "ogAlt": "Plancote : un plan technique coté généré à partir d’un fichier STL"
   },

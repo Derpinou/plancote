@@ -1,7 +1,7 @@
 {
   "decimal": ".",
   "meta": {
-    "title": "Plancote — Convert STL to a dimensioned drawing",
+    "title": "Plancote: convert STL to a dimensioned drawing",
     "description": "Free online tool to turn an STL file into a dimensioned technical drawing: views, hidden lines, automatic dimensions, PDF or PNG export.",
     "ogAlt": "Plancote: a dimensioned technical drawing generated from an STL file"
   },

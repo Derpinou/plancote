@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
+// SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 

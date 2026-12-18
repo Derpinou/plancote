@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS -->
 <script setup lang="ts">
 // One orthographic view + its dimensions, drawn in paper mm around (0,0).
 // Only plain SVG attributes (no CSS classes) on exported shapes: svg2pdf reads attributes.

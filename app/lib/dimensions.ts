@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
+// SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
 import type { Circle2, Dimension, Projection, Unit, Vec2 } from './types'
 
 let counter = 0

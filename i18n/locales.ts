@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
+// SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
 // Shared by nuxt.config (i18n, prerender) and the sitemap route.
 export const LOCALES = [
   { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json', path: '/' },

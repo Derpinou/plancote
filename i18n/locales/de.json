@@ -1,8 +1,8 @@
 {
   "decimal": ",",
   "meta": {
-    "title": "Plancote — STL in bemaßte technische Zeichnung umwandeln",
-    "description": "Kostenlos online: STL-Datei in eine bemaßte technische Zeichnung umwandeln – Ansichten, verdeckte Kanten, Maße, Export als PDF oder PNG.",
+    "title": "Plancote: STL in bemaßte technische Zeichnung umwandeln",
+    "description": "Kostenlos online eine STL-Datei in eine bemaßte technische Zeichnung umwandeln: Ansichten, verdeckte Kanten, Maße, Export als PDF oder PNG.",
     "ogAlt": "Plancote: eine bemaßte technische Zeichnung aus einer STL-Datei"
   },
   "app": {

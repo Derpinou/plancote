@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
+// SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
 import type { BufferGeometry } from 'three'
 import type { Dimension, Projection, Unit, ViewSpec } from '~/lib/types'
 import { drawingBox, textWidth, type Box, type NumberFormat } from '~/lib/render'

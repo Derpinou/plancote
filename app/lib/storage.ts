@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
+// SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
 // Minimal IndexedDB key/value store: the STL bytes and the drawing data outgrow localStorage's ~5 MB.
 const DB = 'plancote'
 const STORE = 'kv'

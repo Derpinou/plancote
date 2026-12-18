@@ -91,7 +91,7 @@ NUXT_PUBLIC_SITE_URL=https://mon-domaine.fr NUXT_PUBLIC_SOURCE_URL=https://githu
 
 - **Utiliser** le service ou le code : libre, y compris commercialement.
 - **Forker / réutiliser** : libre, à condition de publier le code source de votre version (y compris si elle est
-  seulement hébergée en ligne) et d'afficher visiblement « Based on Plancote — https://plancote.dromaderp.fr »
+  seulement hébergée en ligne) et d'afficher visiblement « Based on Plancote (https://plancote.dromaderp.fr) »
   (pied de page ou écran « À propos »).
 - Un fork n'a **pas** à garder la mention « generated on plancote.dromaderp.fr » sur les plans exportés : il peut
   afficher sa propre adresse via `NUXT_PUBLIC_SITE_URL`.

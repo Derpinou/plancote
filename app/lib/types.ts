@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
+// SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
 // Shared data model. 2D coordinates are in model units (mm), x to the right, y UP.
 // The SVG renderer flips y; nothing else should.
 

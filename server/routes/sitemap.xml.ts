@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
+// SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
 // Prerendered to /sitemap.xml: one entry per language, each listing its alternates (hreflang).
 import { DEFAULT_LOCALE, LOCALES } from '../../i18n/locales'
 

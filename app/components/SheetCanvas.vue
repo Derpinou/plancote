@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS -->
 <script setup lang="ts">
 // The drawing sheet, in paper mm. Anything marked data-ui is stripped from exports.
 import { STYLE } from '~/lib/render'

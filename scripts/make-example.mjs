@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
+// SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
 // Generates public/exemple.stl: a drilled plate with a domed bushing (demo + manual tests).
 // Usage: node scripts/make-example.mjs
 import { writeFileSync } from 'node:fs'

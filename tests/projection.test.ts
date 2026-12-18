@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
+// SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
 import { describe, expect, it } from 'vitest'
 import { BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, Mesh, Path, Shape, SphereGeometry } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'

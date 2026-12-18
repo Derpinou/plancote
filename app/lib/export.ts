@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later — see ADDITIONAL-TERMS
+// SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
 // Sheet export: the sheet SVG is already in paper mm, so PDF is a 1:1 vector copy
 // and PNG is a raster at the requested DPI.
 
