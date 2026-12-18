@@ -4,7 +4,6 @@ import { Dialog, DialogPanel, DialogTitle, TransitionChild, TransitionRoot } fro
 import {
   ArrowDownTrayIcon,
   ArrowPathIcon,
-  CubeIcon,
   CursorArrowRaysIcon,
   ArrowUturnLeftIcon,
   DocumentTextIcon,
@@ -270,9 +269,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     <!-- Sidebar: part + view choice -->
     <aside class="flex w-96 shrink-0 flex-col border-r border-gray-200 bg-white">
       <div class="flex items-center gap-3 border-b border-gray-200 px-6 py-4">
-        <div class="flex size-9 items-center justify-center rounded-lg bg-indigo-600">
-          <CubeIcon class="size-5 text-white" />
-        </div>
+        <img src="/favicon.svg" alt="" class="size-9 shrink-0" width="36" height="36" />
         <div class="min-w-0 flex-1">
           <h1 class="text-base font-semibold text-gray-900">Plancote</h1>
           <p class="text-xs/4 text-gray-500">{{ t('app.tagline') }}</p>
