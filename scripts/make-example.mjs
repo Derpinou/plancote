@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later, see ADDITIONAL-TERMS
-// Generates public/exemple.stl: a drilled plate with a domed bushing (demo + manual tests).
+// Generates public/example.stl: a drilled plate with a domed bushing (demo + manual tests).
 // Usage: node scripts/make-example.mjs
 import { writeFileSync } from 'node:fs'
 import * as THREE from 'three'
@@ -46,5 +46,5 @@ for (let i = 0; i < tris; i++) {
   const o = 84 + i * 50
   ;[n, a, b, c].forEach((v, k) => { buf.writeFloatLE(v.x, o + k * 12); buf.writeFloatLE(v.y, o + k * 12 + 4); buf.writeFloatLE(v.z, o + k * 12 + 8) })
 }
-writeFileSync(new URL('../public/exemple.stl', import.meta.url), buf)
-console.log(`public/exemple.stl: ${tris} triangles`)
+writeFileSync(new URL('../public/example.stl', import.meta.url), buf)
+console.log(`public/example.stl: ${tris} triangles`)

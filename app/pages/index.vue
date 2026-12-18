@@ -107,8 +107,8 @@ async function loadFile(file?: File | null) {
 }
 
 async function loadExample() {
-  const res = await fetch('/exemple.stl')
-  await loadFile(new File([await res.blob()], 'exemple.stl'))
+  const res = await fetch('/example.stl')
+  await loadFile(new File([await res.blob()], 'example.stl'))
 }
 
 /** Raw STL → model in mm, Z up. */

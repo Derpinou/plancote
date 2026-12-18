@@ -19,7 +19,7 @@ Interface disponible en français, anglais, allemand et espagnol (détection aut
 
 ## Stack
 
-- [Nuxt 4](https://nuxt.com) / Vue 3, site statique : chaque langue est pré-rendue en HTML (`/`, `/en`, `/de`, `/es`), puis l'app tourne dans le navigateur
+- [Nuxt 4](https://nuxt.com) / Vue 3, site statique : chaque langue est pré-rendue en HTML (`/` en anglais, langue par défaut, puis `/fr`, `/de`, `/es`), puis l'app tourne dans le navigateur
 - [@nuxtjs/i18n](https://i18n.nuxtjs.org) (traductions dans `i18n/locales/`, liste des langues dans `i18n/locales.ts`)
 - [Tailwind CSS v4](https://tailwindcss.com), composants dans le style Tailwind Plus, [Headless UI](https://headlessui.com), [Heroicons](https://heroicons.com)
 - [three.js](https://threejs.org) (lecture STL, vue 3D) + [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) (élimination des arêtes cachées)
@@ -43,7 +43,7 @@ Organisation :
 | `app/lib/three.ts` | Lecture STL, rendu 3D, surbrillance de face |
 | `app/lib/export.ts` | Export PDF / PNG |
 | `app/components/` | Visionneuse 3D, éditeur de cotes, feuille |
-| `scripts/make-example.mjs` | Génère `public/exemple.stl` (pièce de démonstration) |
+| `scripts/make-example.mjs` | Génère `public/example.stl` (pièce de démonstration) |
 
 ## Déploiement sur Cloudflare Workers
 
@@ -54,7 +54,7 @@ pnpm generate
 pnpm wrangler deploy
 ```
 
-Ou en une commande : `pnpm run deploy`. `wrangler.jsonc` sert `/en` sans barre finale (URL canonique) et renvoie
+Ou en une commande : `pnpm run deploy`. `wrangler.jsonc` sert `/fr` sans barre finale (URL canonique) et renvoie
 un vrai 404 pour les adresses inconnues.
 
 ### SEO
@@ -64,7 +64,7 @@ un vrai 404 pour les adresses inconnues.
 - `robots.txt` et `sitemap.xml` (avec les alternates de langue) générés au build depuis `NUXT_PUBLIC_SITE_URL`.
 - Pas de redirection automatique selon la langue du navigateur (recommandation Google) : le sélecteur de langue
   change d'URL.
-- Image de partage `public/og-image.png` (1200×630) : un vrai export PNG de la pièce d'exemple (`public/exemple.stl`).
+- Image de partage `public/og-image.png` (1200×630) : un vrai export PNG de la pièce d'exemple (`public/example.stl`).
 - `apple-touch-icon.png` : source dans `scripts/assets/`, conversion sous macOS avec
   `sips -s format png scripts/assets/apple-touch-icon.svg --out public/apple-touch-icon.png`.
 

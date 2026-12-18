@@ -6,7 +6,7 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": ".output/public",
-    // pages are prerendered as /en/index.html: serve them at /en (the canonical URL), not /en/
+    // pages are prerendered as /fr/index.html: serve them at /fr (the canonical URL), not /fr/
     "html_handling": "drop-trailing-slash",
     // unknown URLs get a real 404 (no duplicate content for search engines)
     "not_found_handling": "404-page"
