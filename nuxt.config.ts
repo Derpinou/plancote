@@ -6,6 +6,8 @@ export default defineNuxtConfig({
   ssr: false,
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
+  // Override at build time with NUXT_PUBLIC_SITE_URL (static build: the value is baked in).
+  runtimeConfig: { public: { siteUrl: 'https://plancote.dromaderp.fr' } },
   vite: { plugins: [tailwindcss()] },
   app: {
     head: {

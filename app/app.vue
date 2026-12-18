@@ -297,7 +297,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             <span class="flex size-6 items-center justify-center rounded-full bg-indigo-600 text-xs text-white">3</span>
             Disposer et exporter
           </h2>
-          <p class="mt-2">Glissez les vues sur la feuille (flèches du clavier pour ajuster, Maj = 10 mm). Double-cliquez une vue pour modifier ses cotes, puis exportez en PNG ou PDF.</p>
+          <p class="mt-2">Glissez les vues sur la feuille (flèches du clavier pour ajuster, Maj = 10 mm). Double-cliquez une vue pour modifier ses cotes, une case du cartouche pour la remplir, puis exportez en PNG ou PDF.</p>
         </section>
       </div>
     </aside>

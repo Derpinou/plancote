@@ -8,7 +8,7 @@ Du fichier **STL** au **plan coté**, directement dans le navigateur.
    (encombrement, diamètres, rayons). Ajoutez vos propres cotes (horizontale, verticale, alignée, Ø/R),
    déplacez-les, remplacez leur texte (ex. `40 ±0,1`).
 4. Ajoutez autant de vues que nécessaire, plus un rendu 3D, disposez-les sur la feuille (A4 → A2),
-   remplissez le cartouche.
+   remplissez le cartouche (double-clic sur une case : le titre sert aussi de nom au fichier exporté).
 5. Exportez en **PDF vectoriel** ou en **PNG 300 dpi**.
 
 Aucune donnée ne quitte le navigateur : tout le calcul est fait côté client.
@@ -50,6 +50,16 @@ pnpm wrangler deploy
 ```
 
 Ou en une commande : `pnpm run deploy`.
+
+### Mention « generated on »
+
+Chaque plan porte en bas à gauche la mention `generated on <site>` (lien cliquable dans le PDF).
+L'adresse vient de `NUXT_PUBLIC_SITE_URL`, lue **au moment du build** (site statique) ;
+par défaut `https://plancote.dromaderp.fr`. Une valeur vide retire la mention.
+
+```bash
+NUXT_PUBLIC_SITE_URL=https://mon-domaine.fr pnpm generate
+```
 
 ## Limites connues
 

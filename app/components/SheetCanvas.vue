@@ -9,20 +9,36 @@ const { state, sheetSize, autoScale } = useProject()
 const svg = ref<SVGSVGElement>()
 defineExpose({ svg })
 
+const siteUrl = useRuntimeConfig().public.siteUrl as string
+const credit = siteUrl ? `generated on ${siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}` : ''
+
+// ---- title block, editable in place (double-click a cell) ------------------------
+type TitleKey = keyof typeof state.titleBlock
+const editing = ref<TitleKey | null>(null)
+let editInput: HTMLInputElement | null = null
+const setInput = (el: unknown) => (editInput = el as HTMLInputElement | null)
+async function startEdit(key: TitleKey | null) {
+  if (!key) return
+  editing.value = key
+  await nextTick()
+  editInput?.focus()
+  editInput?.select()
+}
+
 const tbX = computed(() => sheetSize.value.w - MARGIN - TB.w)
 const tbY = computed(() => sheetSize.value.h - MARGIN - TB.h)
 const cells = computed(() => {
   const t = state.titleBlock
   return [
-    { x: 0, y: 0, w: 130, h: 12, label: 'Titre', value: t.title || state.fileName.replace(/\.stl$/i, ''), size: 5 },
-    { x: 0, y: 12, w: 65, h: 6, label: 'Projet', value: t.project },
-    { x: 65, y: 12, w: 65, h: 6, label: 'Auteur', value: t.author },
-    { x: 0, y: 18, w: 45, h: 6, label: 'Date', value: t.date },
-    { x: 45, y: 18, w: 40, h: 6, label: 'Échelle', value: t.scale || autoScale.value },
-    { x: 85, y: 18, w: 45, h: 6, label: 'Format', value: `${state.format} ${state.portrait ? 'portrait' : 'paysage'}` },
-    { x: 0, y: 24, w: 85, h: 6, label: 'Matière', value: t.material },
-    { x: 85, y: 24, w: 45, h: 6, label: 'Unités', value: 'mm' },
-  ]
+    { key: 'title', x: 0, y: 0, w: 130, h: 12, label: 'Titre', value: t.title || state.fileName.replace(/\.stl$/i, ''), size: 5 },
+    { key: 'project', x: 0, y: 12, w: 65, h: 6, label: 'Projet', value: t.project },
+    { key: 'author', x: 65, y: 12, w: 65, h: 6, label: 'Auteur', value: t.author },
+    { key: 'date', x: 0, y: 18, w: 45, h: 6, label: 'Date', value: t.date },
+    { key: 'scale', x: 45, y: 18, w: 40, h: 6, label: 'Échelle', value: t.scale || autoScale.value },
+    { key: null, x: 85, y: 18, w: 45, h: 6, label: 'Format', value: `${state.format} ${state.portrait ? 'portrait' : 'paysage'}` },
+    { key: 'material', x: 0, y: 24, w: 85, h: 6, label: 'Matière', value: t.material },
+    { key: null, x: 85, y: 24, w: 45, h: 6, label: 'Unités', value: 'mm' },
+  ] as { key: TitleKey | null; x: number; y: number; w: number; h: number; label: string; value: string; size?: number }[]
 })
 
 function labelOf(it: SheetItem) {
@@ -76,13 +92,35 @@ function onUp() {
     <rect x="0" y="0" :width="sheetSize.w" :height="sheetSize.h" fill="#fff" />
     <rect :x="MARGIN" :y="MARGIN" :width="sheetSize.w - 2 * MARGIN" :height="sheetSize.h - 2 * MARGIN" fill="none" stroke="#000" stroke-width="0.5" />
 
+    <a v-if="credit" :href="siteUrl" target="_blank">
+      <text :x="MARGIN" :y="sheetSize.h - 4.5" font-size="2.5" :font-family="STYLE.font" fill="#6b7280">{{ credit }}</text>
+    </a>
+
     <!-- Title block -->
     <g :transform="`translate(${tbX} ${tbY})`" :font-family="STYLE.font">
       <rect :width="TB.w" :height="TB.h" fill="#fff" stroke="#000" stroke-width="0.5" />
-      <g v-for="c in cells" :key="c.label">
+      <g
+        v-for="c in cells"
+        :key="c.label"
+        :style="c.key ? 'cursor: text' : undefined"
+        @dblclick.stop="startEdit(c.key)"
+      >
+        <title v-if="c.key" data-ui>Double-cliquez pour modifier</title>
+        <rect v-if="c.key" data-ui :x="c.x" :y="c.y" :width="c.w" :height="c.h" fill="transparent" />
         <rect :x="c.x" :y="c.y" :width="c.w" :height="c.h" fill="none" stroke="#000" stroke-width="0.25" />
         <text :x="c.x + 1" :y="c.y + 2.1" font-size="1.8" fill="#555">{{ c.label }}</text>
-        <text :x="c.x + 1.2" :y="c.y + c.h - 1" :font-size="c.size ?? 3" fill="#000">{{ c.value }}</text>
+        <foreignObject v-if="c.key && editing === c.key" data-ui :x="c.x + 0.5" :y="c.y + 2.5" :width="c.w - 1" :height="c.h - 3">
+          <input
+            :ref="setInput"
+            v-model="state.titleBlock[c.key]"
+            :placeholder="c.key === 'title' ? state.fileName.replace(/\.stl$/i, '') : c.key === 'scale' ? `${autoScale} (auto)` : ''"
+            :style="{ width: '100%', height: '100%', fontSize: `${(c.size ?? 3) * 0.9}px`, fontFamily: STYLE.font, padding: '0 0.5px', border: '0.3px solid #4f46e5', borderRadius: '0.5px', outline: 'none', background: '#eef2ff', boxSizing: 'border-box' }"
+            @keydown.enter="editing = null"
+            @keydown.esc="editing = null"
+            @blur="editing = null"
+          />
+        </foreignObject>
+        <text v-else :x="c.x + 1.2" :y="c.y + c.h - 1" :font-size="c.size ?? 3" fill="#000">{{ c.value }}</text>
       </g>
     </g>
 
