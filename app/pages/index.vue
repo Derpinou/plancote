@@ -211,7 +211,8 @@ const orientation = computed({
   set: v => (state.portrait = v === 'portrait'),
 })
 const scaleOptions = SCALES.map(s => ({ value: s, label: scaleLabel(s) }))
-const unitOptions = computed(() => [{ value: 'mm' as const, label: t('toolbar.dimsMm') }, { value: 'in' as const, label: t('toolbar.dimsIn') }])
+const unitOptions = computed(() => [{ value: 'mm' as const, label: t('system.metric') }, { value: 'in' as const, label: t('system.imperial') }])
+const fileUnitOpen = ref(false)
 // Changing the file unit rescales the part AND the views already on the sheet.
 const fileUnit = computed({
   get: () => state.fileUnit,
@@ -330,10 +331,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
               <UiSelect id="up-axis" v-model="state.upAxis" :options="[{ value: 'Z', label: t('step1.axisZ') }, { value: 'Y', label: t('step1.axisY') }]" class="w-44" />
             </div>
             <div class="mt-2 flex items-center justify-between gap-3">
-              <label for="file-unit" class="text-sm text-gray-700">{{ t('step1.fileUnit') }}</label>
-              <UiSelect id="file-unit" v-model="fileUnit" :options="fileUnitOptions" class="w-44" />
+              <label for="units" class="text-sm text-gray-700">{{ t('step1.system') }}</label>
+              <UiSelect id="units" v-model="state.units" :options="unitOptions" class="w-44" />
             </div>
-            <p class="mt-1 text-xs text-gray-500">{{ t('step1.fileUnitHint') }}</p>
+            <!-- rarely needed (STL exported in cm or inches): folded so it is not mistaken for the measurement system -->
+            <p class="mt-2 text-xs text-gray-500">
+              {{ t('step1.fileReadAs', { unit: state.fileUnit }) }}
+              <button type="button" class="font-medium text-indigo-600 hover:text-indigo-500" :aria-expanded="fileUnitOpen" @click="fileUnitOpen = !fileUnitOpen">{{ t('step1.fileUnitEdit') }}</button>
+            </p>
+            <div v-if="fileUnitOpen" class="mt-2 rounded-md bg-gray-50 p-3">
+              <div class="flex items-center justify-between gap-3">
+                <label for="file-unit" class="text-sm text-gray-700">{{ t('step1.fileUnit') }}</label>
+                <UiSelect id="file-unit" v-model="fileUnit" :options="fileUnitOptions" class="w-44" />
+              </div>
+              <p class="mt-1 text-xs text-gray-500">{{ t('step1.fileUnitHint') }}</p>
+            </div>
           </div>
           <button v-if="!geometry" type="button" class="mt-2 text-sm font-medium text-indigo-600 hover:text-indigo-500" @click="loadExample">
             {{ t('step1.example') }}
@@ -409,7 +421,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       <div class="flex flex-wrap items-center gap-3 border-b border-gray-200 bg-white px-4 py-3">
         <UiSelect v-model="state.format" :options="formatOptions" :aria-label="t('toolbar.format')" class="w-24" />
         <UiSelect v-model="orientation" :aria-label="t('toolbar.orientation')" :options="[{ value: 'landscape', label: t('toolbar.landscape') }, { value: 'portrait', label: t('toolbar.portrait') }]" class="w-32" />
-        <UiSelect v-model="state.units" :options="unitOptions" :aria-label="t('toolbar.units')" class="w-40" />
         <button type="button" :class="btnSecondary" @click="titleOpen = true"><DocumentTextIcon class="size-4" /> {{ t('toolbar.titleBlock') }}</button>
         <button type="button" :class="btnSecondary" @click="addText"><PlusIcon class="size-4" /> {{ t('toolbar.text') }}</button>
         <div class="ml-auto flex items-center gap-1">

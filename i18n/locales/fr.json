@@ -36,7 +36,10 @@
     "iso": "Vue iso",
     "controls": "Clic-glisser : tourner · Molette : zoom · Clic droit : déplacer",
     "fileUnit": "Unité du fichier STL",
-    "fileUnitHint": "Unité choisie à l’export du STL (elle n’est pas enregistrée dans le fichier). Pour coter en pouces, utilisez « Cotes en » en haut."
+    "fileUnitHint": "Unité choisie à l’export du STL (le fichier ne l’enregistre pas). Ne convertit pas les cotes : utilisez « Système de mesure » pour ça.",
+    "system": "Système de mesure",
+    "fileReadAs": "Fichier STL lu en {unit}.",
+    "fileUnitEdit": "Modifier"
   },
   "errors": {
     "notStl": "Seuls les fichiers .stl sont acceptés.",
@@ -81,11 +84,8 @@
     "zoomOut": "Dézoomer",
     "fit": "Ajuster à l’écran",
     "zoomIn": "Zoomer",
-    "units": "Unités du plan",
     "format": "Format de la feuille",
-    "orientation": "Orientation",
-    "dimsMm": "Cotes en mm",
-    "dimsIn": "Cotes en pouces"
+    "orientation": "Orientation"
   },
   "item": {
     "render3d": "Rendu 3D",
@@ -160,5 +160,9 @@
     "mm": "Millimètres (mm)",
     "cm": "Centimètres (cm)",
     "in": "Pouces (in)"
+  },
+  "system": {
+    "metric": "Métrique (mm)",
+    "imperial": "Impérial (pouces)"
   }
 }

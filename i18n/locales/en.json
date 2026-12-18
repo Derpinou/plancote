@@ -36,7 +36,10 @@
     "iso": "Iso view",
     "controls": "Drag: rotate · Wheel: zoom · Right-click: pan",
     "fileUnit": "STL file unit",
-    "fileUnitHint": "Unit used when the STL was exported (the file does not store it). To dimension in inches, use “Dimensions in” at the top."
+    "fileUnitHint": "Unit used when the STL was exported (the file does not store it). It does not convert dimensions: use “Measurement system” for that.",
+    "system": "Measurement system",
+    "fileReadAs": "STL file read in {unit}.",
+    "fileUnitEdit": "Change"
   },
   "errors": {
     "notStl": "Only .stl files are accepted.",
@@ -81,11 +84,8 @@
     "zoomOut": "Zoom out",
     "fit": "Fit to screen",
     "zoomIn": "Zoom in",
-    "units": "Drawing units",
     "format": "Sheet size",
-    "orientation": "Orientation",
-    "dimsMm": "Dimensions in mm",
-    "dimsIn": "Dimensions in inches"
+    "orientation": "Orientation"
   },
   "item": {
     "render3d": "3D render",
@@ -160,5 +160,9 @@
     "mm": "Millimetres (mm)",
     "cm": "Centimetres (cm)",
     "in": "Inches (in)"
+  },
+  "system": {
+    "metric": "Metric (mm)",
+    "imperial": "Imperial (inches)"
   }
 }

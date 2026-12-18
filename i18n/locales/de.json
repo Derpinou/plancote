@@ -36,7 +36,10 @@
     "iso": "Iso-Ansicht",
     "controls": "Ziehen: drehen · Mausrad: zoomen · Rechtsklick: verschieben",
     "fileUnit": "Einheit der STL-Datei",
-    "fileUnitHint": "Beim STL-Export gewählte Einheit (die Datei speichert sie nicht). Für Maße in Zoll oben „Maße in“ verwenden."
+    "fileUnitHint": "Beim STL-Export gewählte Einheit (die Datei speichert sie nicht). Rechnet die Maße nicht um: dafür „Maßsystem“ verwenden.",
+    "system": "Maßsystem",
+    "fileReadAs": "STL-Datei gelesen in {unit}.",
+    "fileUnitEdit": "Ändern"
   },
   "errors": {
     "notStl": "Nur .stl-Dateien werden akzeptiert.",
@@ -81,11 +84,8 @@
     "zoomOut": "Verkleinern",
     "fit": "An Bildschirm anpassen",
     "zoomIn": "Vergrößern",
-    "units": "Zeichnungseinheit",
     "format": "Blattformat",
-    "orientation": "Ausrichtung",
-    "dimsMm": "Maße in mm",
-    "dimsIn": "Maße in Zoll"
+    "orientation": "Ausrichtung"
   },
   "item": {
     "render3d": "3D-Darstellung",
@@ -160,5 +160,9 @@
     "mm": "Millimeter (mm)",
     "cm": "Zentimeter (cm)",
     "in": "Zoll (in)"
+  },
+  "system": {
+    "metric": "Metrisch (mm)",
+    "imperial": "Zoll (in)"
   }
 }
