@@ -35,6 +35,7 @@
     "axisY": "Y axis (Y-up)",
     "iso": "Iso view",
     "controls": "Drag: rotate · Wheel: zoom · Right-click: pan",
+    "controlsTouch": "1 finger: rotate · 2 fingers: zoom and pan",
     "fileUnit": "STL file unit",
     "fileUnitHint": "Unit used when the STL was exported (the file does not store it). It does not convert dimensions: use “Measurement system” for that.",
     "system": "Measurement system",
@@ -74,7 +75,13 @@
   },
   "step3": {
     "title": "Arrange and export",
-    "help": "Drag the views on the sheet (arrow keys to nudge, Shift = 10 mm). Double-click a view to edit its dimensions, a title block cell to fill it in, then export as PNG or PDF."
+    "help": "Drag the views on the sheet (arrow keys to nudge, Shift = 10 mm). Double-click a view to edit its dimensions, a title block cell to fill it in, then export as PNG or PDF.",
+    "helpTouch": "Drag the views on the sheet. Tap a view then “Edit dimensions”, fill in the title block with the “Title block” button, then export as PNG or PDF."
+  },
+  "nav": {
+    "label": "Navigation",
+    "part": "Part",
+    "sheet": "Drawing"
   },
   "toolbar": {
     "landscape": "Landscape",

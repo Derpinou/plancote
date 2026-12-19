@@ -35,6 +35,7 @@
     "axisY": "Axe Y (Y-up)",
     "iso": "Vue iso",
     "controls": "Clic-glisser : tourner · Molette : zoom · Clic droit : déplacer",
+    "controlsTouch": "1 doigt : tourner · 2 doigts : zoom et déplacer",
     "fileUnit": "Unité du fichier STL",
     "fileUnitHint": "Unité choisie à l’export du STL (le fichier ne l’enregistre pas). Ne convertit pas les cotes : utilisez « Système de mesure » pour ça.",
     "system": "Système de mesure",
@@ -74,7 +75,13 @@
   },
   "step3": {
     "title": "Disposer et exporter",
-    "help": "Glissez les vues sur la feuille (flèches du clavier pour ajuster, Maj = 10 mm). Double-cliquez une vue pour modifier ses cotes, une case du cartouche pour la remplir, puis exportez en PNG ou PDF."
+    "help": "Glissez les vues sur la feuille (flèches du clavier pour ajuster, Maj = 10 mm). Double-cliquez une vue pour modifier ses cotes, une case du cartouche pour la remplir, puis exportez en PNG ou PDF.",
+    "helpTouch": "Faites glisser les vues sur la feuille. Touchez une vue puis « Modifier les cotes », remplissez le cartouche avec le bouton « Cartouche », puis exportez en PNG ou PDF."
+  },
+  "nav": {
+    "label": "Navigation",
+    "part": "Pièce",
+    "sheet": "Plan"
   },
   "toolbar": {
     "landscape": "Paysage",

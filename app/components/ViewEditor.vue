@@ -132,8 +132,9 @@ watch(tool, resetTool)
 function toModel(e: PointerEvent): { m: Vec2; tol: number } {
   const ctm = svg.value!.getScreenCTM()!
   const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse())
-  // 10 screen px expressed in model mm
-  return { m: unmap(projection.value!, scale.value, [pt.x, pt.y]), tol: 10 / ctm.a / scale.value }
+  // snap radius in screen px (wider for a finger), expressed in model mm
+  const px = e.pointerType === 'touch' ? 24 : 10
+  return { m: unmap(projection.value!, scale.value, [pt.x, pt.y]), tol: px / ctm.a / scale.value }
 }
 
 function offsetFor(axis: 'x' | 'y' | 'aligned', a: Vec2, b: Vec2, m: Vec2) {
@@ -226,6 +227,7 @@ function onMove(e: PointerEvent) {
 
 function onDown(e: PointerEvent) {
   if (!projection.value || e.button !== 0) return
+  onMove(e) // a tap has no hover before it: find what is under the finger now
   const t = tool.value
   if (t === 'select') {
     selectedDim.value = null
@@ -325,10 +327,10 @@ const hint = computed(() => t(`editor.hints.${tool.value}`))
       </TransitionChild>
 
       <div class="fixed inset-0 z-20 w-screen overflow-y-auto">
-        <div class="flex min-h-full items-center justify-center p-4">
+        <div class="flex min-h-full items-center justify-center md:p-4">
           <TransitionChild as="template" enter="ease-out duration-200" enter-from="opacity-0 scale-95" enter-to="opacity-100 scale-100" leave="ease-in duration-150" leave-from="opacity-100 scale-100" leave-to="opacity-0 scale-95">
-            <DialogPanel class="relative flex h-[90vh] w-full max-w-7xl flex-col overflow-hidden rounded-lg bg-white shadow-xl">
-              <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+            <DialogPanel class="relative flex h-dvh w-full max-w-7xl flex-col overflow-hidden bg-white shadow-xl md:h-[90vh] md:rounded-lg">
+              <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3 md:px-6 md:py-4">
                 <DialogTitle class="text-base font-semibold text-gray-900">
                   {{ mode === 'create' ? t('editor.create') : t('editor.edit') }}
                 </DialogTitle>
@@ -338,9 +340,9 @@ const hint = computed(() => t(`editor.hints.${tool.value}`))
                 </button>
               </div>
 
-              <div class="flex min-h-0 flex-1">
+              <div class="flex min-h-0 flex-1 flex-col md:flex-row">
                 <!-- Preview + tools -->
-                <div class="flex min-w-0 flex-1 flex-col bg-gray-50">
+                <div class="flex min-h-0 min-w-0 flex-1 flex-col bg-gray-50">
                   <div class="space-y-1.5 border-b border-gray-200 bg-white px-4 py-2">
                     <span class="isolate inline-flex rounded-md shadow-xs">
                       <button
@@ -358,13 +360,13 @@ const hint = computed(() => t(`editor.hints.${tool.value}`))
                       >
                         <component :is="tl.icon" v-if="tl.icon" class="size-4" />
                         <span v-else class="w-4 text-center font-bold">{{ tl.text }}</span>
-                        {{ t(`editor.tools.${tl.id}`) }}
+                        <span class="max-lg:sr-only">{{ t(`editor.tools.${tl.id}`) }}</span>
                       </button>
                     </span>
-                    <p class="truncate text-sm text-gray-500">{{ hint }}</p>
+                    <p class="text-xs text-gray-500 sm:truncate sm:text-sm">{{ hint }}</p>
                   </div>
 
-                  <div class="relative min-h-0 flex-1 p-4">
+                  <div class="relative min-h-0 flex-1 p-2 md:p-4">
                     <div v-if="busy" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-sm text-gray-500">
                       <ArrowPathIcon class="size-8 animate-spin text-indigo-600" />
                       {{ t('editor.computing') }}
@@ -374,7 +376,7 @@ const hint = computed(() => t(`editor.hints.${tool.value}`))
                       v-else-if="projection && map"
                       ref="svg"
                       :viewBox="viewBox"
-                      class="h-full w-full rounded-md bg-white shadow-sm ring-1 ring-gray-200 select-none"
+                      class="h-full w-full touch-none rounded-md bg-white shadow-sm ring-1 ring-gray-200 select-none"
                       :class="tool === 'select' ? '' : 'cursor-crosshair'"
                       @pointermove="onMove"
                       @pointerdown="onDown"
@@ -404,7 +406,8 @@ const hint = computed(() => t(`editor.hints.${tool.value}`))
                 </div>
 
                 <!-- Settings + list -->
-                <aside class="flex w-80 shrink-0 flex-col border-l border-gray-200">
+                <!-- phones: below the drawing, scrolling as a whole -->
+                <aside class="flex max-h-[50%] shrink-0 flex-col overflow-y-auto border-t border-gray-200 md:max-h-none md:w-80 md:overflow-visible md:border-t-0 md:border-l">
                   <div class="space-y-4 border-b border-gray-200 p-4">
                     <div>
                       <label for="view-name" :class="label">{{ t('editor.name') }}</label>
@@ -429,7 +432,7 @@ const hint = computed(() => t(`editor.hints.${tool.value}`))
                     <h3 class="text-sm font-semibold text-gray-900">{{ t('editor.dims', { n: dims.length }) }}</h3>
                     <button v-if="dims.length" type="button" class="text-sm font-medium text-red-600 hover:text-red-500" @click="dims = []">{{ t('editor.clear') }}</button>
                   </div>
-                  <ul role="list" class="min-h-0 flex-1 divide-y divide-gray-100 overflow-y-auto px-4">
+                  <ul role="list" class="divide-y divide-gray-100 px-4 md:min-h-0 md:flex-1 md:overflow-y-auto">
                     <li v-if="!dims.length" class="py-6 text-center text-sm text-gray-500">{{ t('editor.noDims') }}</li>
                     <li
                       v-for="d in dims"
@@ -459,7 +462,7 @@ const hint = computed(() => t(`editor.hints.${tool.value}`))
                   </ul>
                   <p class="px-4 pb-2 text-xs text-gray-500">{{ t('editor.tip') }}</p>
 
-                  <div class="flex justify-end gap-3 border-t border-gray-200 px-4 py-3">
+                  <div class="sticky bottom-0 flex justify-end gap-3 border-t border-gray-200 bg-white px-4 py-3">
                     <button type="button" :class="btnSecondary" @click="emit('close')">{{ t('common.cancel') }}</button>
                     <button type="button" :class="btnPrimary" :disabled="!projection || busy" @click="save">
                       {{ mode === 'create' ? t('editor.add') : t('editor.save') }}
