@@ -35,6 +35,7 @@
     "axisY": "Eje Y (Y-up)",
     "iso": "Vista iso",
     "controls": "Arrastrar: girar · Rueda: zoom · Clic derecho: desplazar",
+    "controlsTouch": "1 dedo: girar · 2 dedos: zoom y desplazar",
     "fileUnit": "Unidad del archivo STL",
     "fileUnitHint": "Unidad elegida al exportar el STL (el archivo no la guarda). No convierte las cotas: use «Sistema de medida» para eso.",
     "system": "Sistema de medida",
@@ -74,7 +75,13 @@
   },
   "step3": {
     "title": "Organizar y exportar",
-    "help": "Arrastre las vistas sobre la hoja (flechas del teclado para ajustar, Mayús = 10 mm). Doble clic en una vista para editar sus cotas, en una casilla del cajetín para rellenarla, y luego exporte en PNG o PDF."
+    "help": "Arrastre las vistas sobre la hoja (flechas del teclado para ajustar, Mayús = 10 mm). Doble clic en una vista para editar sus cotas, en una casilla del cajetín para rellenarla, y luego exporte en PNG o PDF.",
+    "helpTouch": "Arrastre las vistas sobre la hoja. Toque una vista y luego «Editar cotas», rellene el cajetín con el botón «Cajetín» y exporte en PNG o PDF."
+  },
+  "nav": {
+    "label": "Navegación",
+    "part": "Pieza",
+    "sheet": "Plano"
   },
   "toolbar": {
     "landscape": "Horizontal",

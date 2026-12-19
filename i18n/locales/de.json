@@ -35,6 +35,7 @@
     "axisY": "Y-Achse (Y-up)",
     "iso": "Iso-Ansicht",
     "controls": "Ziehen: drehen · Mausrad: zoomen · Rechtsklick: verschieben",
+    "controlsTouch": "1 Finger: drehen · 2 Finger: zoomen und verschieben",
     "fileUnit": "Einheit der STL-Datei",
     "fileUnitHint": "Beim STL-Export gewählte Einheit (die Datei speichert sie nicht). Rechnet die Maße nicht um: dafür „Maßsystem“ verwenden.",
     "system": "Maßsystem",
@@ -74,7 +75,13 @@
   },
   "step3": {
     "title": "Anordnen und exportieren",
-    "help": "Ziehen Sie die Ansichten auf das Blatt (Pfeiltasten zum Feinjustieren, Umschalt = 10 mm). Doppelklick auf eine Ansicht, um ihre Maße zu bearbeiten, auf ein Feld im Schriftfeld, um es auszufüllen, dann als PNG oder PDF exportieren."
+    "help": "Ziehen Sie die Ansichten auf das Blatt (Pfeiltasten zum Feinjustieren, Umschalt = 10 mm). Doppelklick auf eine Ansicht, um ihre Maße zu bearbeiten, auf ein Feld im Schriftfeld, um es auszufüllen, dann als PNG oder PDF exportieren.",
+    "helpTouch": "Ziehen Sie die Ansichten auf das Blatt. Tippen Sie auf eine Ansicht und dann auf „Maße bearbeiten“, füllen Sie das Schriftfeld über die Schaltfläche „Schriftfeld“ aus und exportieren Sie dann als PNG oder PDF."
+  },
+  "nav": {
+    "label": "Navigation",
+    "part": "Bauteil",
+    "sheet": "Zeichnung"
   },
   "toolbar": {
     "landscape": "Querformat",

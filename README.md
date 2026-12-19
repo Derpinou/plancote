@@ -57,6 +57,11 @@ pnpm wrangler deploy
 Ou en une commande : `pnpm run deploy`. `wrangler.jsonc` sert `/fr` sans barre finale (URL canonique) et renvoie
 un vrai 404 pour les adresses inconnues.
 
+Le site n'est publié que sur le domaine déclaré dans `routes` (`plancote.dromaderp.fr`) : pas d'adresse
+`*.workers.dev` ni d'URL de preview (`workers_dev` et `preview_urls` à `false`, réappliqués à chaque déploiement).
+Pour un fork, remplacez ce domaine par le vôtre, géré dans le même compte Cloudflare. Dans Workers Builds, désactivez
+les builds des branches hors production.
+
 ### SEO
 
 - Une URL par langue, pré-rendue avec titre, description, `canonical`, `hreflang` (+ `x-default`), Open Graph,

@@ -81,6 +81,7 @@ function onItemDown(it: SheetItem, e: PointerEvent) {
   // window listeners, not pointer capture: capture would retarget dblclick to the <svg>
   window.addEventListener('pointermove', onMove)
   window.addEventListener('pointerup', onUp, { once: true })
+  window.addEventListener('pointercancel', onUp, { once: true })
 }
 function onMove(e: PointerEvent) {
   if (!drag) return
@@ -93,6 +94,8 @@ function onMove(e: PointerEvent) {
 function onUp() {
   drag = null
   window.removeEventListener('pointermove', onMove)
+  window.removeEventListener('pointerup', onUp)
+  window.removeEventListener('pointercancel', onUp)
 }
 </script>
 
@@ -100,7 +103,7 @@ function onUp() {
   <!-- container-type: the title block editor below sizes its font in cqw of this box -->
   <div
     class="relative shrink-0"
-    :style="{ width: `calc(min(100cqw - 4rem, (100cqh - 4rem) * ${sheetSize.w / sheetSize.h}) * ${props.zoom})`, containerType: 'inline-size' }"
+    :style="{ width: `calc(min(100cqw - 2 * var(--sheet-pad, 2rem), (100cqh - 2 * var(--sheet-pad, 2rem)) * ${sheetSize.w / sheetSize.h}) * ${props.zoom})`, containerType: 'inline-size' }"
   >
   <svg
     ref="svg"
@@ -140,7 +143,7 @@ function onUp() {
       v-for="it in state.items"
       :key="it.id"
       :transform="`translate(${it.x} ${it.y})`"
-      style="cursor: move"
+      style="cursor: move; touch-action: none"
       @pointerdown="onItemDown(it, $event)"
       @dblclick="it.type === 'view' && emit('edit', it.id)"
     >
