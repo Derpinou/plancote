@@ -11,6 +11,10 @@
     // unknown URLs get a real 404 (no duplicate content for search engines)
     "not_found_handling": "404-page"
   },
-  // required by `wrangler preview` (Workers Builds deploy command on non-production branches)
-  "previews": {}
+  // Served only on the custom domain: no *.workers.dev address, no preview URLs.
+  // Set here because each deploy re-applies the file (dashboard toggles get reverted).
+  // Forks: put your own domain (its zone must be on the same Cloudflare account).
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "plancote.dromaderp.fr", "custom_domain": true }]
 }
