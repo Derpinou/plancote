@@ -6,6 +6,8 @@ import {
   ArrowPathIcon,
   CursorArrowRaysIcon,
   ArrowUturnLeftIcon,
+  CubeIcon,
+  DocumentIcon,
   DocumentTextIcon,
   ExclamationTriangleIcon,
   MagnifyingGlassMinusIcon,
@@ -201,6 +203,9 @@ function add3d() {
 const sheet = ref<{ svg: SVGSVGElement }>()
 const zoom = ref(1)
 const titleOpen = ref(false)
+// Phones show one panel at a time; anything added to the sheet brings the sheet up.
+const mobileTab = ref<'part' | 'sheet'>('part')
+watch(() => state.items.length, (n, o) => { if (n > o) mobileTab.value = 'sheet' })
 const exporting = ref<'' | 'png' | 'pdf'>('')
 const exportError = ref('')
 
@@ -265,10 +270,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <div class="flex h-dvh">
+  <div class="flex h-dvh flex-col md:flex-row">
     <!-- Sidebar: part + view choice -->
-    <aside class="flex w-96 shrink-0 flex-col border-r border-gray-200 bg-white">
-      <div class="flex items-center gap-3 border-b border-gray-200 px-6 py-4">
+    <aside :class="mobileTab === 'part' ? 'flex' : 'hidden'" class="min-h-0 flex-1 flex-col bg-white md:flex md:w-80 md:flex-none md:border-r md:border-gray-200 lg:w-96">
+      <div class="flex items-center gap-3 border-b border-gray-200 px-4 py-3 sm:px-6 sm:py-4">
         <img src="/favicon.svg" alt="" class="size-9 shrink-0" width="36" height="36" />
         <div class="min-w-0 flex-1">
           <h1 class="text-base font-semibold text-gray-900">Plancote</h1>
@@ -280,7 +285,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         </button>
       </div>
 
-      <div class="flex-1 space-y-6 overflow-y-auto px-6 py-5">
+      <div class="flex-1 space-y-6 overflow-y-auto px-4 py-5 sm:px-6">
         <!-- Step 1 -->
         <section>
           <h2 class="flex items-center gap-2 text-sm font-semibold text-gray-900">
@@ -313,7 +318,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
               <StlViewer ref="viewer" :geometry="geometry" :pick-mode="pickMode" @pick="onPick" />
               <button type="button" class="absolute top-2 right-2 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold text-gray-700 shadow-xs ring-1 ring-gray-300 hover:bg-white" @click="viewer?.setView({ dir: [-1, 1, -1], up: [0, 0, 1] })">{{ t('step1.iso') }}</button>
               <p class="pointer-events-none absolute bottom-2 left-2 rounded bg-white/80 px-2 py-0.5 text-xs text-gray-600">
-                {{ t('step1.controls') }}
+                <span class="pointer-coarse:hidden">{{ t('step1.controls') }}</span>
+                <span class="hidden pointer-coarse:inline">{{ t('step1.controlsTouch') }}</span>
               </p>
             </div>
             <div class="mt-2 flex items-center justify-between gap-2 text-sm">
@@ -398,12 +404,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             <span class="flex size-6 items-center justify-center rounded-full bg-indigo-600 text-xs text-white">3</span>
             {{ t('step3.title') }}
           </h2>
-          <p class="mt-2">{{ t('step3.help') }}</p>
+          <p class="mt-2 pointer-coarse:hidden">{{ t('step3.help') }}</p>
+          <p class="mt-2 hidden pointer-coarse:block">{{ t('step3.helpTouch') }}</p>
         </section>
       </div>
 
       <!-- AGPL "Appropriate Legal Notices"; forks must keep the Plancote attribution (see ADDITIONAL-TERMS) -->
-      <footer class="flex flex-wrap gap-x-3 border-t border-gray-200 px-6 py-3 text-xs/5 text-gray-500">
+      <footer class="flex flex-wrap gap-x-3 border-t border-gray-200 px-4 py-3 text-xs/5 text-gray-500 sm:px-6">
         <span class="font-medium text-gray-700">Plancote</span>
         <span>© 2026 Plancote</span>
         <span>{{ t('footer.noWarranty') }}</span>
@@ -413,12 +420,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     </aside>
 
     <!-- Main: sheet -->
-    <main class="flex min-w-0 flex-1 flex-col">
-      <div class="flex flex-wrap items-center gap-3 border-b border-gray-200 bg-white px-4 py-3">
+    <main :class="mobileTab === 'sheet' ? 'flex' : 'hidden'" class="min-h-0 min-w-0 flex-1 flex-col md:flex">
+      <div class="flex flex-wrap items-center gap-2 border-b border-gray-200 bg-white px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
         <UiSelect v-model="state.format" :options="formatOptions" :aria-label="t('toolbar.format')" class="w-24" />
         <UiSelect v-model="orientation" :aria-label="t('toolbar.orientation')" :options="[{ value: 'landscape', label: t('toolbar.landscape') }, { value: 'portrait', label: t('toolbar.portrait') }]" class="w-32" />
-        <button type="button" :class="btnSecondary" @click="titleOpen = true"><DocumentTextIcon class="size-4" /> {{ t('toolbar.titleBlock') }}</button>
-        <button type="button" :class="btnSecondary" @click="addText"><PlusIcon class="size-4" /> {{ t('toolbar.text') }}</button>
+        <button type="button" :class="btnSecondary" @click="titleOpen = true"><DocumentTextIcon class="size-4" /> <span class="max-sm:sr-only">{{ t('toolbar.titleBlock') }}</span></button>
+        <button type="button" :class="btnSecondary" @click="addText"><PlusIcon class="size-4" /> <span class="max-sm:sr-only">{{ t('toolbar.text') }}</span></button>
         <div class="ml-auto flex items-center gap-1">
           <button type="button" :class="btnIcon" :title="t('toolbar.zoomOut')" @click="zoom = Math.max(0.5, zoom / 1.25)"><MagnifyingGlassMinusIcon class="size-5" /></button>
           <button type="button" class="rounded-md px-2 py-1 text-sm text-gray-700 hover:bg-gray-100" :title="t('toolbar.fit')" @click="zoom = 1">{{ Math.round(zoom * 100) }} %</button>
@@ -433,9 +440,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </div>
 
       <!-- Selection bar -->
-      <div v-if="selected" class="flex flex-wrap items-center gap-4 border-b border-gray-200 bg-indigo-50/60 px-4 py-2 text-sm">
+      <div v-if="selected" class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-gray-200 bg-indigo-50/60 px-3 py-2 text-sm sm:px-4">
         <template v-if="selected.type === 'view'">
-          <input v-model="selected.name" type="text" :class="[input, 'w-56']" :aria-label="t('selection.viewName')" />
+          <input v-model="selected.name" type="text" :class="[input, 'w-full sm:w-56']" :aria-label="t('selection.viewName')" />
           <div class="flex items-center gap-2"><span class="text-gray-700">{{ t('selection.scale') }}</span><UiSelect v-model="selected.scale" :options="scaleOptions" class="w-24" /></div>
           <UiSwitch v-model="selected.showHidden" :label="t('selection.hidden')" />
           <UiSwitch v-model="selected.showLabel" :label="t('selection.label')" />
@@ -448,7 +455,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           </label>
         </template>
         <template v-else>
-          <input v-model="selected.text" type="text" :class="[input, 'w-96']" :aria-label="t('item.text')" />
+          <input v-model="selected.text" type="text" :class="[input, 'w-full sm:w-96']" :aria-label="t('item.text')" />
           <UiSelect v-model="selected.size" :options="textSizes" class="w-28" />
         </template>
         <button type="button" class="ml-auto inline-flex items-center gap-1 font-medium text-red-600 hover:text-red-500" @click="removeItem(selected.id)">
@@ -459,12 +466,30 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       <p v-if="exportError" class="bg-red-50 px-4 py-2 text-sm text-red-700">{{ exportError }}</p>
       <p v-if="saveFailed" class="bg-amber-50 px-4 py-2 text-sm text-amber-800">{{ t('save.failed') }}</p>
 
-      <div class="min-h-0 flex-1 overflow-auto bg-gray-100" style="container-type: size">
-        <div class="flex min-h-full min-w-full items-center justify-center p-8" style="width: max-content; min-width: 100%">
+      <div class="min-h-0 flex-1 overflow-auto bg-gray-100 [--sheet-pad:0.75rem] sm:[--sheet-pad:2rem]" style="container-type: size">
+        <div class="flex min-h-full min-w-full items-center justify-center p-(--sheet-pad)" style="width: max-content; min-width: 100%">
           <SheetCanvas ref="sheet" :zoom="zoom" @edit="id => (editorRequest = { mode: 'edit', id })" />
         </div>
       </div>
     </main>
+
+    <!-- Phones: switch between the part and the sheet -->
+    <nav class="flex border-t border-gray-200 bg-white md:hidden" :aria-label="t('nav.label')">
+      <button
+        v-for="tab in [{ id: 'part', icon: CubeIcon }, { id: 'sheet', icon: DocumentIcon }] as const"
+        :key="tab.id"
+        type="button"
+        :class="[mobileTab === tab.id ? 'text-indigo-600' : 'text-gray-500', 'flex flex-1 flex-col items-center gap-0.5 py-2 text-xs font-medium']"
+        :aria-current="mobileTab === tab.id ? 'page' : undefined"
+        @click="mobileTab = tab.id"
+      >
+        <span class="relative">
+          <component :is="tab.icon" class="size-6" />
+          <span v-if="tab.id === 'sheet' && state.items.length" class="absolute -top-1 -right-2.5 rounded-full bg-indigo-600 px-1.5 text-[10px]/4 font-semibold text-white">{{ state.items.length }}</span>
+        </span>
+        {{ t(`nav.${tab.id}`) }}
+      </button>
+    </nav>
 
     <ViewEditor :request="editorRequest" @close="editorRequest = null" />
 
